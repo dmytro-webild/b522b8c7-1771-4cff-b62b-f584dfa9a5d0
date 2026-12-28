@@ -132,7 +132,7 @@ const VantaFeatures = () => {
   return (
     <section
       aria-label="Benefits and Features"
-      className="relative overflow-x-clip bg-background py-[var(--section-space)] text-foreground"
+      className="relative overflow-x-clip bg-background/32 py-[var(--section-space)] text-foreground"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/35 to-transparent" />

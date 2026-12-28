@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, Play } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import Media from "@/components/kit/Media";
+import LightRaysCenterBackground from "@/components/backgrounds/LightRaysCenterBackground";
 import AiNeuralCore3D from "@/components/sections/features/AiNeuralCore3D";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -41,7 +42,7 @@ const VantaHero = ({ introDelay = 0.2, className }: VantaHeroProps) => {
       ref={sectionRef}
       aria-label="VANTA AUTOMATION Hero"
       className={cn(
-        "relative flex min-h-svh flex-col justify-between overflow-x-clip bg-background text-foreground",
+        "relative flex min-h-svh flex-col justify-between overflow-x-clip bg-background/25 text-foreground",
         className,
       )}
     >
@@ -55,13 +56,19 @@ const VantaHero = ({ introDelay = 0.2, className }: VantaHeroProps) => {
             src="https://img.b2bpic.net/free-photo/dark-fantasy-scene_23-2151136154.jpg"
             alt="Dark fantasy scene"
             decoding="async"
-            className="size-full object-cover object-center opacity-[0.22] grayscale contrast-125"
+            className="size-full object-cover object-center opacity-[0.14] grayscale contrast-125"
           />
         </motion.div>
 
+        {/* Subtle pulsing architectural light rays above the hero */}
+        <LightRaysCenterBackground
+          fullHeight
+          className="absolute inset-0 z-0 opacity-[0.42] [mask-image:linear-gradient(to_bottom,black_0%,black_58%,transparent_100%)]"
+        />
+
         {/* Precision architectural grid */}
         <div
-          className="absolute inset-0 opacity-50"
+          className="absolute inset-0 opacity-45"
           style={{
             backgroundImage:
               "linear-gradient(to right, rgba(216,219,226,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(216,219,226,0.045) 1px, transparent 1px)",
@@ -72,11 +79,11 @@ const VantaHero = ({ introDelay = 0.2, className }: VantaHeroProps) => {
         />
 
         {/* Deep radial depth vignettes */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_72%_44%,rgba(155,130,243,0.16)_0%,rgba(6,6,8,0.12)_52%,rgba(6,6,8,0.92)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_72%_44%,rgba(155,130,243,0.14)_0%,rgba(6,6,8,0.08)_52%,rgba(6,6,8,0.58)_100%)]" />
         <div className="absolute right-[-12%] top-[4%] h-[44rem] w-[44rem] rounded-full bg-[radial-gradient(circle,rgba(155,130,243,0.18)_0%,rgba(88,68,170,0.06)_45%,transparent_72%)] blur-3xl" />
-        <div className="absolute left-[-10%] bottom-[-8%] h-[32rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(216,219,226,0.08)_0%,transparent_70%)] blur-3xl" />
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-background via-background/80 to-transparent" />
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-background/90 to-transparent" />
+        <div className="absolute left-[-10%] bottom-[-8%] h-[32rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(218,192,134,0.08)_0%,transparent_70%)] blur-3xl" />
+        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-deep/75 via-deep/35 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-deep/70 to-transparent" />
       </div>
 
       {/* Main Hero Grid */}

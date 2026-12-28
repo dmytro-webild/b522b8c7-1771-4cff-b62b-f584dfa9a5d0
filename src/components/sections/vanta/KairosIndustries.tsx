@@ -146,7 +146,7 @@ const KairosIndustries = ({ onSelectIndustry }: KairosIndustriesProps) => {
   return (
     <section
       aria-label="Industries We Serve"
-      className="relative overflow-x-clip bg-secondary/30 py-[var(--section-space)] text-foreground"
+      className="relative overflow-x-clip bg-secondary/22 py-[var(--section-space)] text-foreground"
     >
       {/* Subtle architectural atmosphere using theme tokens */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">

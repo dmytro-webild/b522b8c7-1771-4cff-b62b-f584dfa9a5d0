@@ -52,8 +52,8 @@ const VantaHero = ({ introDelay = 0.2, className }: VantaHeroProps) => {
           className="absolute inset-0 -bottom-16 will-change-transform"
         >
           <Media
-            src="photo://dark minimalist futuristic obsidian architectural interior moody lighting"
-            alt="Minimalist obsidian architectural interior symbolizing high-precision AI infrastructure"
+            src="https://img.b2bpic.net/free-photo/dark-fantasy-scene_23-2151136154.jpg"
+            alt="Dark fantasy scene"
             decoding="async"
             className="size-full object-cover object-center opacity-[0.22] grayscale contrast-125"
           />

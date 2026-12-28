@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -185,9 +186,11 @@ const NavbarMonogramSilver = ({
           >
             <div className="mx-auto flex w-[var(--container)] flex-1 flex-col gap-[3rem] lg:flex-row lg:items-end lg:justify-between">
               <ul className="flex flex-col">
-                {navItems.map((item, i) => (
-                  <li key={`${i}-${item.href}`}>
-                    <a href={item.href} onClick={close} className="group flex items-baseline gap-[0.75rem] py-[0.15rem] lg:gap-[1.25rem]">
+                {navItems.map((item, i) => {
+                  const isInternal = item.href.startsWith("/");
+                  const itemClass = "group flex items-baseline gap-[0.75rem] py-[0.15rem] lg:gap-[1.25rem]";
+                  const itemContent = (
+                    <>
                       <p aria-hidden="true" className="w-[1.75rem] shrink-0 font-serif text-[length:var(--text-body)] italic leading-none text-deep-foreground/45 lg:w-[2.5rem]">
                         {String(i + 1).padStart(2, "0")}
                       </p>
@@ -212,9 +215,22 @@ const NavbarMonogramSilver = ({
                           </p>
                         </div>
                       </div>
-                    </a>
-                  </li>
-                ))}
+                    </>
+                  );
+                  return (
+                    <li key={`${i}-${item.href}`}>
+                      {isInternal ? (
+                        <Link to={item.href} onClick={close} className={itemClass}>
+                          {itemContent}
+                        </Link>
+                      ) : (
+                        <a href={item.href} onClick={close} className={itemClass}>
+                          {itemContent}
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
 
               <motion.div
@@ -226,11 +242,17 @@ const NavbarMonogramSilver = ({
                 {contact.length > 0 && (
                   <div className="flex flex-col gap-[0.5rem] lg:items-end">
                     <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[var(--label-tracking)] text-deep-foreground/50">{contactTitle}</p>
-                    {contact.map((item, i) => (
-                      <a key={i} href={item.href} onClick={close} className="text-[length:var(--text-body)] leading-[1.4] text-deep-foreground/85 transition-colors duration-300 hover:text-accent">
-                        {item.label}
-                      </a>
-                    ))}
+                    {contact.map((item, i) =>
+                      item.href.startsWith("/") ? (
+                        <Link key={i} to={item.href} onClick={close} className="text-[length:var(--text-body)] leading-[1.4] text-deep-foreground/85 transition-colors duration-300 hover:text-accent">
+                          {item.label}
+                        </Link>
+                      ) : (
+                        <a key={i} href={item.href} onClick={close} className="text-[length:var(--text-body)] leading-[1.4] text-deep-foreground/85 transition-colors duration-300 hover:text-accent">
+                          {item.label}
+                        </a>
+                      )
+                    )}
                   </div>
                 )}
                 {primaryButton && <CharacterStaggerButton unstyled text={primaryButton.text} href={primaryButton.href} onClick={close} className="btn-primary min-h-[3.25rem]" />}

@@ -6,16 +6,11 @@ import MetricsSignatureCount from "@/components/sections/metrics/MetricsSignatur
 import TestimonialFanStack from "@/components/sections/testimonial/TestimonialFanStack";
 import FaqTwoVoiceAccordion from "@/components/sections/faq/FaqTwoVoiceAccordion";
 import ContactFormPortrait from "@/components/sections/contact/ContactFormPortrait";
-import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
 import LoaderMonogramDraw from "@/components/loaders/LoaderMonogramDraw";
 
 export default function HomePage() {
   return (
     <>
-      <ContourLinesBackground
-        className="text-foreground/8"
-      />
-
       <LoaderMonogramDraw
         label="KAIROS TRADING"
         onComplete={() => {}}
@@ -27,6 +22,7 @@ export default function HomePage() {
           eyebrow="KAIROS TRADING"
           title="CHUCKY TRADES"
           serifTitle="Institutional Market Edge"
+          signaturePaths={[]}
           primaryButton={{
             text: "Call Chucky",
             href: "#contact-form-portrait"

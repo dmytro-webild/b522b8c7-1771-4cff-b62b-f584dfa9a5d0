@@ -3,7 +3,6 @@ import AboutFounderKairos from "@/components/sections/about/AboutFounderKairos";
 import AiAutomationSystems3D from "@/components/sections/features/AiAutomationSystems3D";
 import GallerySidewaysColourRun from "@/components/sections/gallery/GallerySidewaysColourRun";
 import MetricsSignatureCount from "@/components/sections/metrics/MetricsSignatureCount";
-import TestimonialFanStack from "@/components/sections/testimonial/TestimonialFanStack";
 import FaqTwoVoiceAccordion from "@/components/sections/faq/FaqTwoVoiceAccordion";
 import ContactFormPortrait from "@/components/sections/contact/ContactFormPortrait";
 import LoaderMonogramDraw from "@/components/loaders/LoaderMonogramDraw";
@@ -110,51 +109,6 @@ export default function HomePage() {
               value: 100,
               suffix: "%",
               label: "Proprietary methodology"
-            }
-          ]}
-        />
-      </div>
-
-      <div id="testimonial" data-webild-section="TestimonialFanStack" data-webild-section-id="TestimonialFanStack-1" data-section="testimonial">
-        <TestimonialFanStack
-          monogram="KAIROS Trading"
-          heavyTitle="Proven"
-          serifTitle="Market Edge"
-          items={[
-            {
-              quote: "KAIROS changed how I view market execution entirely. Pure precision.",
-              name: "Ryan Coleman",
-              role: "Private Investor"
-            },
-            {
-              quote: "The institutional framework gave me clarity during high volatility sessions.",
-              name: "Jessica Hughes",
-              role: "Portfolio Manager"
-            },
-            {
-              quote: "CHUCKY TRADES provides unmatched market structure analysis and execution detail.",
-              name: "Caleb Fletcher",
-              role: "Proprietary Trader"
-            },
-            {
-              quote: "Flawless risk control strategy and institutional liquidity concepts.",
-              name: "Natalie Ramirez",
-              role: "Macro Strategist"
-            },
-            {
-              quote: "Transformed my timing on major index moves completely. Remarkable methodology.",
-              name: "Connor Price",
-              role: "Active FX Trader"
-            },
-            {
-              quote: "Refined my execution and disciplined risk management across macro assets.",
-              name: "Holly Webb",
-              role: "Capital Allocator"
-            },
-            {
-              quote: "The level of market insight and order flow precision is second to none.",
-              name: "Dominic Cross",
-              role: "Equity Trader"
             }
           ]}
         />

@@ -167,8 +167,8 @@ const VantaProblem = () => {
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[calc(var(--radius-card)-1px)]">
               <Media
-                src="photo://sleek dark moving truck city street dusk moody lighting"
-                alt="Moving truck operating on a city street at dusk representing high-demand logistics and after-hours calls"
+                src="https://img.b2bpic.net/free-photo/truck-logistics-operation-dusk_23-2151468834.jpg"
+                alt="Truck and logistics operation at dusk"
                 loading="lazy"
                 decoding="async"
                 className="size-full object-cover object-center grayscale contrast-115 brightness-[0.72]"

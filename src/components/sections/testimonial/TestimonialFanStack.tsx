@@ -27,9 +27,9 @@ type TestimonialFanStackProps = {
 };
 
 const defaultItems: Testimonial[] = [
-  { quote: "Every detail was handled before we thought to ask.", name: "Client name", role: "Client role", imageSrc: "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&w=800" },
-  { quote: "Calm, exact and always one step ahead.", name: "Client name", role: "Client role", imageSrc: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&w=800" },
-  { quote: "The only team we trust with our time.", name: "Client name", role: "Client role", imageSrc: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&w=800" },
+  { quote: "Every detail was handled before we thought to ask.", name: "Client name", role: "Client role", imageSrc: "https://img.b2bpic.net/free-photo/young-businessman-sitting-front-window-typing-laptop_23-2147937532.jpg" },
+  { quote: "Calm, exact and always one step ahead.", name: "Client name", role: "Client role", imageSrc: "https://img.b2bpic.net/free-photo/indoor-shot-blonde-female-having-business-conversation-with-colleague_273609-4706.jpg" },
+  { quote: "The only team we trust with our time.", name: "Client name", role: "Client role", imageSrc: "https://img.b2bpic.net/free-photo/professional-woman-reviewing-financial-charts_482257-121180.jpg" },
 ];
 
 type FanCardProps = {

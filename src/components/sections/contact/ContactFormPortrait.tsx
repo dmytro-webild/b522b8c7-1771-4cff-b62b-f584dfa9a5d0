@@ -47,7 +47,7 @@ const ContactFormPortrait = ({
   successText = "Thank you. We will reply within one working day.",
   sendingText = "Sending...",
   errorText = "Not sent, please try again",
-  imageSrc = "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&w=1200",
+  imageSrc = "https://storage.googleapis.com/webild/users/user_3NufkPhRPp6NXGn3iH3dS9xiq3q/uploaded-1798452674649-5dkv3zyn.png",
   imageAlt,
   name,
   role,

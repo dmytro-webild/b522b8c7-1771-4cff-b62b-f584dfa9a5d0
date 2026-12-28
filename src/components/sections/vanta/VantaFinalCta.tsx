@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useEffect, useId, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Check, Mail, ShieldCheck } from "lucide-react";
 import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
@@ -6,16 +6,42 @@ import { useSiteForm } from "@/components/kit/submitForm";
 
 const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
+const INDUSTRY_OPTIONS = [
+  "Contractors & Home Services",
+  "Restoration Companies",
+  "Law Firms",
+  "Real Estate",
+  "Medical & Professional Offices",
+  "Small & Medium-Sized Businesses",
+  "Moving & Logistics",
+  "Other Industry",
+] as const;
+
 const DEMO_EXPECTATIONS = [
-  "Live test call tailored to a realistic moving company scenario",
-  "Review of your service area, schedule rules, and human escalation path",
-  "Straightforward fit assessment — zero pressure or inflated claims",
+  "Discovery conversation tailored to your specific workflows and customer inquiries",
+  "Review of your service rules, scheduling logic, and human escalation path",
+  "Custom automation scope — never a one-size-fits-all template or inflated claims",
 ];
 
-const VantaFinalCta = () => {
+type VantaFinalCtaProps = {
+  selectedIndustry?: string;
+  selectionCount?: number;
+};
+
+const VantaFinalCta = ({
+  selectedIndustry = "",
+  selectionCount = 0,
+}: VantaFinalCtaProps) => {
   const form = useSiteForm();
   const formId = useId();
   const reduce = useReducedMotion() ?? false;
+  const [industry, setIndustry] = useState(selectedIndustry);
+
+  useEffect(() => {
+    if (selectedIndustry) {
+      setIndustry(selectedIndustry);
+    }
+  }, [selectedIndustry, selectionCount]);
 
   const fadeUp = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 18 },
@@ -26,7 +52,7 @@ const VantaFinalCta = () => {
 
   return (
     <section
-      aria-label="Book Your Free Demo"
+      aria-label="Request a Customized Automation Consultation"
       className="relative overflow-x-clip bg-background py-[var(--section-space)] text-foreground"
     >
       {/* Subtle architectural background & purple/silver glow */}
@@ -47,7 +73,7 @@ const VantaFinalCta = () => {
                 </div>
                 <div aria-hidden="true" className="h-px w-8 bg-gradient-to-r from-accent/80 to-transparent" />
                 <p className="font-mono text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[0.22em] text-accent">
-                  VANTA AUTOMATION · DEMO
+                  VANTA AUTOMATION · KAIROS SYSTEMS
                 </p>
               </motion.div>
 
@@ -73,7 +99,7 @@ const VantaFinalCta = () => {
                   contentClassName="block pb-[0.08em]"
                 >
                   <span className="bg-gradient-to-r from-primary via-foreground to-accent bg-clip-text pr-[0.1em] font-serif font-normal italic uppercase tracking-[-0.01em] text-transparent [font-stretch:100%]">
-                    Free Demo.
+                    Consultation.
                   </span>
                 </ColorBlockReveal>
               </h2>
@@ -82,9 +108,10 @@ const VantaFinalCta = () => {
                 {...fadeUp(0.14)}
                 className="max-w-[44ch] text-[length:var(--text-body-lg)] font-light leading-[1.68] text-muted-foreground"
               >
-                See how an AI receptionist handles real moving inquiries, qualifies
-                leads, books estimates, and escalates priority calls around your
-                company&apos;s own dispatch rules.
+                Request a customized automation consultation or live demo built
+                around your company&apos;s operations. Every system is tailored
+                to how your business handles calls, leads, scheduling, and
+                internal workflows.
               </motion.p>
 
               <motion.ul {...fadeUp(0.2)} className="flex flex-col gap-3 pt-1">
@@ -138,7 +165,7 @@ const VantaFinalCta = () => {
                     name="name"
                     type="text"
                     required
-                    placeholder="Jordan Miller"
+                    placeholder="Your full name"
                     className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
                   />
                 </div>
@@ -148,14 +175,14 @@ const VantaFinalCta = () => {
                     htmlFor={`${formId}-company`}
                     className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.16em] text-muted-foreground"
                   >
-                    Moving Company *
+                    Business / Company *
                   </label>
                   <input
                     id={`${formId}-company`}
                     name="company"
                     type="text"
                     required
-                    placeholder="Summit Moving Co."
+                    placeholder="Your company name"
                     className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
                   />
                 </div>
@@ -199,18 +226,28 @@ const VantaFinalCta = () => {
 
               <div className="flex flex-col gap-2">
                 <label
-                  htmlFor={`${formId}-fleet`}
+                  htmlFor={`${formId}-industry`}
                   className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.16em] text-muted-foreground"
                 >
-                  Truck Count / Call Volume (Optional)
+                  Industry *
                 </label>
-                <input
-                  id={`${formId}-fleet`}
-                  name="fleet"
-                  type="text"
-                  placeholder="e.g., 4 trucks · busiest evenings & end of month"
-                  className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
-                />
+                <select
+                  id={`${formId}-industry`}
+                  name="industry"
+                  required
+                  value={industry}
+                  onChange={(event) => setIndustry(event.target.value)}
+                  className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors focus:border-accent/65"
+                >
+                  <option value="" disabled>
+                    Select your industry
+                  </option>
+                  {INDUSTRY_OPTIONS.map((option) => (
+                    <option key={option} value={option} className="bg-card text-foreground">
+                      {option}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div className="flex flex-col gap-2">
@@ -224,7 +261,7 @@ const VantaFinalCta = () => {
                   id={`${formId}-message`}
                   name="message"
                   rows={3}
-                  placeholder="After-hours calls, estimate scheduling, follow-up reminders..."
+                  placeholder="Share your call volume, repetitive workflows, scheduling needs, or custom system goals..."
                   className="w-full resize-none rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 py-2.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
                 />
               </div>
@@ -238,12 +275,12 @@ const VantaFinalCta = () => {
                 >
                   <span className="btn-label">
                     {form.sending
-                      ? "Booking..."
+                      ? "Sending Request..."
                       : form.sent
-                        ? "Demo Request Received"
+                        ? "Consultation Request Received"
                         : form.failed
                           ? "Not Sent — Try Again"
-                          : "Book Your Free Demo"}
+                          : "Request Custom Consultation"}
                   </span>
                   {!form.sending && !form.sent && <ArrowRight aria-hidden="true" className="size-4" />}
                 </button>
@@ -253,13 +290,22 @@ const VantaFinalCta = () => {
                     role="status"
                     className="rounded-[var(--radius-image)] border border-accent/35 bg-accent/10 px-3.5 py-2.5 text-[length:var(--text-small)] text-foreground"
                   >
-                    Thank you. Your demo request has been received by VANTA AUTOMATION. We will follow up shortly.
+                    Thank you. Your consultation request has been received by Kairos Systems. We will follow up shortly.
+                  </p>
+                )}
+
+                {form.failed && (
+                  <p
+                    role="alert"
+                    className="rounded-[var(--radius-image)] border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-[length:var(--text-small)] text-foreground"
+                  >
+                    {form.error || "Your request could not be sent right now. Please try again or email kairossystems.inquiries@gmail.com."}
                   </p>
                 )}
 
                 <div className="flex items-center gap-2 text-[0.75rem] text-muted-foreground">
                   <ShieldCheck aria-hidden="true" className="size-3.5 shrink-0 text-accent" />
-                  <span>No obligation. Built around your own call rules and dispatch team.</span>
+                  <span>No obligation. Every automation system is tailored to your operations.</span>
                 </div>
               </div>
             </motion.form>

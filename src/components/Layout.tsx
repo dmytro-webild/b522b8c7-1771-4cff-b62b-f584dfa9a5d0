@@ -25,6 +25,10 @@ export default function Layout() {
               href: "/#solution"
             },
             {
+              name: "Industries",
+              href: "/#industries"
+            },
+            {
               name: "How It Works",
               href: "/#how-it-works"
             },
@@ -84,6 +88,10 @@ export default function Layout() {
             {
               label: "Solution",
               href: "/#solution"
+            },
+            {
+              label: "Industries",
+              href: "/#industries"
             },
             {
               label: "How It Works",

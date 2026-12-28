@@ -103,7 +103,7 @@ const VantaProblem = () => {
   return (
     <section
       aria-label="The Problem: Missed calls mean lost jobs"
-      className="relative overflow-x-clip bg-deep py-[var(--section-space)] text-foreground"
+      className="relative overflow-x-clip bg-deep/55 py-[var(--section-space)] text-foreground"
     >
       {/* Subtle architectural hairline & ambient charcoal lighting */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">

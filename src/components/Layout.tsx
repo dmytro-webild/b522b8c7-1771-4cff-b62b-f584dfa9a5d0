@@ -1,4 +1,5 @@
 import { Outlet } from "react-router-dom";
+import SiteBackground from "@/components/backgrounds/SiteBackground";
 import NavbarMonogramSilver from "@/components/navbars/NavbarMonogramSilver";
 import FooterTabPanel from "@/components/sections/footer/FooterTabPanel";
 
@@ -6,7 +7,8 @@ const VANTA_MONOGRAM = ["M18 22 L50 82 L82 22", "M32 22 L50 56 L68 22"];
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="silver" data-card="filled" data-pattern="none">
+    <div className="relative isolate min-h-svh flex flex-col bg-deep text-foreground" data-button="silver" data-card="filled" data-pattern="none">
+      <SiteBackground />
       <header data-webild-section="Header">
         <NavbarMonogramSilver
           brand="VANTA AUTOMATION"

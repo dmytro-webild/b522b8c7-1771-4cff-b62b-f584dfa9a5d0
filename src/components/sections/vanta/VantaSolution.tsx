@@ -65,7 +65,7 @@ const VantaSolution = () => {
   return (
     <section
       aria-label="Our Solution: Intelligent AI receptionists"
-      className="relative overflow-x-clip bg-background py-[var(--section-space)] text-foreground"
+      className="relative overflow-x-clip bg-background/32 py-[var(--section-space)] text-foreground"
     >
       {/* Subtle silver/purple architectural atmosphere */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">

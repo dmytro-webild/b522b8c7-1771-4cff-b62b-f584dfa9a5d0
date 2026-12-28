@@ -154,7 +154,7 @@ export const ObjectionHero = () => {
   return (
     <section
       aria-label="Objection Handling Call Sheet Introduction"
-      className="relative overflow-x-clip bg-black pb-[clamp(3.5rem,6vw,5.5rem)] pt-[clamp(7rem,12vh,9.5rem)] text-foreground"
+      className="relative overflow-x-clip bg-deep/40 pb-[clamp(3.5rem,6vw,5.5rem)] pt-[clamp(7rem,12vh,9.5rem)] text-foreground"
     >
       {/* Atmospheric grid & radial glow matching AboutFounderKairos / AiAutomationSystems3D */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -328,7 +328,7 @@ Honest answer: ${item.answer}`;
   return (
     <section
       aria-label="Five key objections and honest answers"
-      className="relative overflow-x-clip bg-background py-[var(--section-space)] text-foreground"
+      className="relative overflow-x-clip bg-background/32 py-[var(--section-space)] text-foreground"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute right-[-16%] top-[28%] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.14)_0%,transparent_70%)] blur-3xl" />
@@ -562,7 +562,7 @@ export const ObjectionDataLimits = () => {
   return (
     <section
       aria-label="What I could not verify — limits of the data"
-      className="relative overflow-x-clip bg-black py-[var(--section-space)] text-foreground"
+      className="relative overflow-x-clip bg-deep/55 py-[var(--section-space)] text-foreground"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/35 to-transparent" />
@@ -639,7 +639,7 @@ export const ObjectionCtaBand = () => {
   return (
     <section
       aria-label="Next steps"
-      className="relative bg-secondary pb-[var(--section-space)] pt-[calc(var(--section-space)+var(--bow))] text-secondary-foreground [--bow:clamp(2rem,5vw,4.5rem)]"
+      className="relative bg-secondary/78 pb-[var(--section-space)] pt-[calc(var(--section-space)+var(--bow))] text-secondary-foreground backdrop-blur-[2px] [--bow:clamp(2rem,5vw,4.5rem)]"
       style={{
         maskImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0Q50 200 100 0V100H0Z'/%3E%3C/svg%3E"), linear-gradient(#000, #000)`,
         maskSize: "100% var(--bow), 100% calc(100% - var(--bow) + 1px)",

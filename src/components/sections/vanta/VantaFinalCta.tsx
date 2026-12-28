@@ -1,0 +1,273 @@
+import { useId } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, Check, Mail, ShieldCheck } from "lucide-react";
+import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
+import { useSiteForm } from "@/components/kit/submitForm";
+
+const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
+
+const DEMO_EXPECTATIONS = [
+  "Live test call tailored to a realistic moving company scenario",
+  "Review of your service area, schedule rules, and human escalation path",
+  "Straightforward fit assessment — zero pressure or inflated claims",
+];
+
+const VantaFinalCta = () => {
+  const form = useSiteForm();
+  const formId = useId();
+  const reduce = useReducedMotion() ?? false;
+
+  const fadeUp = (delay: number) => ({
+    initial: reduce ? false : { opacity: 0, y: 18 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.16 as const },
+    transition: { duration: 0.8, ease: EXPO_OUT, delay },
+  });
+
+  return (
+    <section
+      aria-label="Book Your Free Demo"
+      className="relative overflow-x-clip bg-background py-[var(--section-space)] text-foreground"
+    >
+      {/* Subtle architectural background & purple/silver glow */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
+        <div className="absolute left-1/2 top-1/2 h-[38rem] w-[62rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(155,130,243,0.14)_0%,rgba(216,219,226,0.04)_46%,transparent_72%)] blur-3xl" />
+      </div>
+
+      <div className="relative mx-auto w-[var(--container)]">
+        <div className="overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-primary/35 via-border to-accent/35 p-px shadow-[0_2rem_5rem_-1.5rem_rgba(0,0,0,0.95)]">
+          <div className="grid grid-cols-1 gap-[clamp(2.5rem,5vw,4.5rem)] rounded-[calc(var(--radius-card)-1px)] bg-card/95 p-[clamp(1.65rem,4vw,3.5rem)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
+            {/* Left Copy Column */}
+            <div className="flex flex-col gap-[clamp(1.4rem,2.4vw,2rem)]">
+              <motion.div {...fadeUp(0)} className="flex items-center gap-3">
+                <div className="relative flex size-2 items-center justify-center">
+                  <div className="absolute size-2 animate-ping rounded-full bg-accent/55 motion-reduce:hidden" />
+                  <div className="relative size-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(155,130,243,0.9)]" />
+                </div>
+                <div aria-hidden="true" className="h-px w-8 bg-gradient-to-r from-accent/80 to-transparent" />
+                <p className="font-mono text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[0.22em] text-accent">
+                  VANTA AUTOMATION · DEMO
+                </p>
+              </motion.div>
+
+              <h2 className="flex flex-col text-[length:clamp(2.75rem,1.7rem+4vw,4.85rem)] leading-[0.88] tracking-[-0.025em] [overflow-wrap:anywhere]">
+                <ColorBlockReveal
+                  flow
+                  direction="right"
+                  colorClassName="bg-primary"
+                  delay={0.06}
+                  className="w-fit max-w-full"
+                  contentClassName="block pb-[0.06em]"
+                >
+                  <span className="font-sans font-[800] uppercase text-foreground [font-stretch:80%]">
+                    Book Your
+                  </span>
+                </ColorBlockReveal>
+                <ColorBlockReveal
+                  flow
+                  direction="right"
+                  colorClassName="bg-accent"
+                  delay={0.16}
+                  className="w-fit max-w-full"
+                  contentClassName="block pb-[0.08em]"
+                >
+                  <span className="bg-gradient-to-r from-primary via-foreground to-accent bg-clip-text pr-[0.1em] font-serif font-normal italic uppercase tracking-[-0.01em] text-transparent [font-stretch:100%]">
+                    Free Demo.
+                  </span>
+                </ColorBlockReveal>
+              </h2>
+
+              <motion.p
+                {...fadeUp(0.14)}
+                className="max-w-[44ch] text-[length:var(--text-body-lg)] font-light leading-[1.68] text-muted-foreground"
+              >
+                See how an AI receptionist handles real moving inquiries, qualifies
+                leads, books estimates, and escalates priority calls around your
+                company&apos;s own dispatch rules.
+              </motion.p>
+
+              <motion.ul {...fadeUp(0.2)} className="flex flex-col gap-3 pt-1">
+                {DEMO_EXPECTATIONS.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <div className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-accent/15 text-accent">
+                      <Check aria-hidden="true" className="size-3" />
+                    </div>
+                    <p className="text-[length:var(--text-small)] font-light leading-[1.58] text-foreground/88">
+                      {item}
+                    </p>
+                  </li>
+                ))}
+              </motion.ul>
+
+              <motion.div
+                {...fadeUp(0.26)}
+                className="mt-2 flex flex-col gap-2 border-t border-border/80 pt-5"
+              >
+                <p className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-muted-foreground">
+                  Direct Inquiries · Kairos Systems LLC
+                </p>
+                <a
+                  href="mailto:kairossystems.inquiries@gmail.com"
+                  className="inline-flex w-fit items-center gap-2 text-[length:var(--text-small)] font-medium text-primary transition-colors hover:text-accent"
+                >
+                  <Mail aria-hidden="true" className="size-4 text-accent" />
+                  <span>kairossystems.inquiries@gmail.com</span>
+                </a>
+              </motion.div>
+            </div>
+
+            {/* Right Form Column */}
+            <motion.form
+              {...fadeUp(0.16)}
+              onSubmit={form.onSubmit}
+              className="flex flex-col gap-5 rounded-[var(--radius-card)] border border-border bg-deep/85 p-[clamp(1.35rem,2.6vw,2.2rem)]"
+            >
+              {form.honeypot}
+
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="flex flex-col gap-2">
+                  <label
+                    htmlFor={`${formId}-name`}
+                    className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.16em] text-muted-foreground"
+                  >
+                    Full Name *
+                  </label>
+                  <input
+                    id={`${formId}-name`}
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Jordan Miller"
+                    className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label
+                    htmlFor={`${formId}-company`}
+                    className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.16em] text-muted-foreground"
+                  >
+                    Moving Company *
+                  </label>
+                  <input
+                    id={`${formId}-company`}
+                    name="company"
+                    type="text"
+                    required
+                    placeholder="Summit Moving Co."
+                    className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="flex flex-col gap-2">
+                  <label
+                    htmlFor={`${formId}-email`}
+                    className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.16em] text-muted-foreground"
+                  >
+                    Work Email *
+                  </label>
+                  <input
+                    id={`${formId}-email`}
+                    name="email"
+                    type="email"
+                    required
+                    placeholder=""
+                    className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label
+                    htmlFor={`${formId}-phone`}
+                    className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.16em] text-muted-foreground"
+                  >
+                    Phone Number *
+                  </label>
+                  <input
+                    id={`${formId}-phone`}
+                    name="phone"
+                    type="tel"
+                    required
+                    placeholder=""
+                    className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label
+                  htmlFor={`${formId}-fleet`}
+                  className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.16em] text-muted-foreground"
+                >
+                  Truck Count / Call Volume (Optional)
+                </label>
+                <input
+                  id={`${formId}-fleet`}
+                  name="fleet"
+                  type="text"
+                  placeholder="e.g., 4 trucks · busiest evenings & end of month"
+                  className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
+                />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label
+                  htmlFor={`${formId}-message`}
+                  className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.16em] text-muted-foreground"
+                >
+                  What would you like to automate?
+                </label>
+                <textarea
+                  id={`${formId}-message`}
+                  name="message"
+                  rows={3}
+                  placeholder="After-hours calls, estimate scheduling, follow-up reminders..."
+                  className="w-full resize-none rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 py-2.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
+                />
+              </div>
+
+              <div className="flex flex-col gap-3 pt-1">
+                <button
+                  type="submit"
+                  disabled={form.sent || form.sending}
+                  aria-live="polite"
+                  className="btn-primary min-h-[3.2rem] w-full justify-center text-[0.875rem] tracking-[0.06em] disabled:opacity-70"
+                >
+                  <span className="btn-label">
+                    {form.sending
+                      ? "Booking..."
+                      : form.sent
+                        ? "Demo Request Received"
+                        : form.failed
+                          ? "Not Sent — Try Again"
+                          : "Book Your Free Demo"}
+                  </span>
+                  {!form.sending && !form.sent && <ArrowRight aria-hidden="true" className="size-4" />}
+                </button>
+
+                {form.sent && (
+                  <p
+                    role="status"
+                    className="rounded-[var(--radius-image)] border border-accent/35 bg-accent/10 px-3.5 py-2.5 text-[length:var(--text-small)] text-foreground"
+                  >
+                    Thank you. Your demo request has been received by VANTA AUTOMATION. We will follow up shortly.
+                  </p>
+                )}
+
+                <div className="flex items-center gap-2 text-[0.75rem] text-muted-foreground">
+                  <ShieldCheck aria-hidden="true" className="size-3.5 shrink-0 text-accent" />
+                  <span>No obligation. Built around your own call rules and dispatch team.</span>
+                </div>
+              </div>
+            </motion.form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default VantaFinalCta;

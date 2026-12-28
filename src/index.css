@@ -9,15 +9,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #e6cf9c;
-  --primary-cta-text: #0c0b09;
-  --secondary-cta: #1a1a1c;
-  --secondary-cta-text: #858380;
-  --background-accent: #e6cf9c;
+  --primary-cta: #d8dbe2;
+  --primary-cta-text: #060608;
+  --secondary-cta: #141419;
+  --secondary-cta-text: #f4f5f7;
+  --background-accent: #9b82f3;
 
-  --background: #0c0b09;
-  --foreground: #f5f3ee;
-  --card: #1b1a18;
+  --background: #060608;
+  --foreground: #f4f5f7;
+  --card: #111115;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -25,17 +25,17 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #1b1a18;
-  --muted-foreground: #acaaa6;
+  --muted: #15151b;
+  --muted-foreground: #9ea3b0;
   --accent: var(--background-accent);
-  --accent-foreground: #0c0b09;
-  --deep: #050505;
-  --deep-foreground: #f5f3ee;
+  --accent-foreground: #060608;
+  --deep: #030305;
+  --deep-foreground: #f4f5f7;
   --destructive: #f26a1b;
   --destructive-foreground: #0b0b0c;
-  --border: #2b2a28;
-  --input: #2b2a28;
-  --ring: var(--primary-cta);
+  --border: #262630;
+  --input: #262630;
+  --ring: var(--background-accent);
 
   --font-heading: "Instrument Serif", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import JetexTitle from "@/components/kit/JetexTitle";
@@ -64,6 +64,9 @@ const renderSocialIcon = (label: string, href: string) => {
   if (lower === "discord" || /discord\.(com|gg)/i.test(href)) {
     return <DiscordIcon className="size-5" />;
   }
+  if (lower === "email" || /^mailto:/i.test(href)) {
+    return <Mail className="size-5" strokeWidth={1.75} />;
+  }
   return null;
 };
 
@@ -91,14 +94,12 @@ const FooterTabPanel = ({
   imageAlt = "Technology Network Background connection cyber space Ai generative",
   pagesTitle = "Pages",
   pages = [{ label: "Home", href: "#" }, { label: "The journey", href: "#" }, { label: "Press", href: "#" }, { label: "Enquiries", href: "#" }],
-  socialsTitle = "Follow",
+  socialsTitle = "Direct Contact",
   socials = [
-    { label: "Instagram", handle: "@chuckytradess", href: "https://www.instagram.com/chuckytradess/" },
-    { label: "TikTok", handle: "@chuckytradess", href: "https://www.tiktok.com/@chuckytradess" },
-    { label: "Discord", handle: "@chuckytradess", href: "https://discord.gg/RFhJfZsHz" },
+    { label: "Email", handle: "kairossystems.inquiries@gmail.com", href: "mailto:kairossystems.inquiries@gmail.com" },
   ],
-  buttonText = "Enquire",
-  buttonHref = "#contact",
+  buttonText = "Book Your Free Demo",
+  buttonHref = "/#book-demo",
   legal = [{ label: "Privacy policy", href: "#" }, { label: "Terms", href: "#" }],
   signaturePath = SIGNATURE,
   ariaLabel,

@@ -169,7 +169,7 @@ export const ObjectionHero = () => {
           }}
         />
         <div className="absolute right-[-12%] top-[-8%] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.2)_0%,rgba(109,40,217,0.08)_44%,transparent_72%)] blur-3xl" />
-        <div className="absolute left-[-10%] bottom-[-18%] h-[28rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(230,207,156,0.09)_0%,transparent_70%)] blur-3xl" />
+        <div className="absolute left-[-10%] bottom-[-18%] h-[28rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(155,130,243,0.09)_0%,transparent_70%)] blur-3xl" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-violet-500/35 to-transparent" />
       </div>
 
@@ -332,7 +332,7 @@ Honest answer: ${item.answer}`;
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute right-[-16%] top-[28%] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.14)_0%,transparent_70%)] blur-3xl" />
-        <div className="absolute left-[-14%] top-[62%] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(230,207,156,0.07)_0%,transparent_70%)] blur-3xl" />
+        <div className="absolute left-[-14%] top-[62%] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(155,130,243,0.07)_0%,transparent_70%)] blur-3xl" />
       </div>
 
       <div className="relative mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(2.5rem,5vw,4.5rem)] lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)]">
@@ -389,7 +389,7 @@ Honest answer: ${item.answer}`;
                     className={cn(
                       "mt-1.5 size-1.5 shrink-0 rounded-full transition-all duration-300",
                       isActive
-                        ? "bg-accent shadow-[0_0_10px_rgba(230,207,156,0.9)]"
+                        ? "bg-accent shadow-[0_0_10px_rgba(155,130,243,0.9)]"
                         : "bg-border group-hover:bg-violet-400/70",
                     )}
                   />
@@ -567,7 +567,7 @@ export const ObjectionDataLimits = () => {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/35 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-violet-500/35 to-transparent" />
-        <div className="absolute left-1/2 top-1/2 h-[30rem] w-[48rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(139,92,246,0.14)_0%,rgba(230,207,156,0.06)_45%,transparent_72%)] blur-3xl" />
+        <div className="absolute left-1/2 top-1/2 h-[30rem] w-[48rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(139,92,246,0.14)_0%,rgba(155,130,243,0.06)_45%,transparent_72%)] blur-3xl" />
       </div>
 
       <div className="relative mx-auto flex w-[var(--container)] flex-col gap-[clamp(2.5rem,4.5vw,3.75rem)]">
@@ -580,7 +580,7 @@ export const ObjectionDataLimits = () => {
             <div className="grid grid-cols-1 items-start gap-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
               <div className="flex flex-col gap-4">
                 <motion.div {...fadeUp(0)} className="flex items-center gap-3">
-                  <div className="size-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(230,207,156,0.95)]" />
+                  <div className="size-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(155,130,243,0.95)]" />
                   <div className="h-px w-8 bg-gradient-to-r from-accent/80 to-transparent" />
                   <p className="font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[0.22em] text-accent">
                     Limits of the Data
@@ -673,17 +673,17 @@ export const ObjectionCtaBand = () => {
 
         <div className="flex flex-wrap items-center gap-4 lg:shrink-0">
           <Link
-            to="/#contact-form-portrait"
+            to="/#book-demo"
             className="btn-primary inline-flex items-center gap-2 whitespace-nowrap"
           >
-            <span>Send Inquiry</span>
+            <span>Book Your Free Demo</span>
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
           <Link
-            to="/#ai-automation"
+            to="/#demo"
             className="btn-link inline-flex items-center gap-1.5 whitespace-nowrap text-foreground/85 hover:text-accent"
           >
-            <span>AI Systems Overview</span>
+            <span>Try Interactive Demo</span>
             <ArrowUpRight aria-hidden="true" className="size-4" />
           </Link>
         </div>

@@ -9,12 +9,12 @@ type LoaderMonogramDrawProps = {
   onComplete?: () => void;
 };
 
-const DEFAULT_STROKES = ["M34 18 L20 78", "M52 14 L38 82 L66 22 L58 86", "M8 52 C30 44 56 40 92 36"];
+const DEFAULT_STROKES = ["M18 22 L50 82 L82 22", "M32 22 L50 56 L68 22"];
 
-const START = 0.4;
-const STROKE = 0.5;
-const GAP = 0.3;
-const FADE_AT = 2.2;
+const START = 0.2;
+const STROKE = 0.45;
+const GAP = 0.22;
+const FADE_AT = 1.1;
 const FADE = 0.3;
 
 const LoaderMonogramDraw = ({ strokes = DEFAULT_STROKES, label = "Loading", onComplete }: LoaderMonogramDrawProps) => {

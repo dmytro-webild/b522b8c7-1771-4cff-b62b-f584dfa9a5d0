@@ -88,10 +88,10 @@ const createGlowTexture = (): THREE.CanvasTexture => {
   const ctx = canvas.getContext("2d");
   if (!ctx) return new THREE.CanvasTexture(canvas);
   const grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grad.addColorStop(0, "rgba(255, 250, 235, 1)");
-  grad.addColorStop(0.2, "rgba(255, 210, 120, 0.85)");
-  grad.addColorStop(0.5, "rgba(230, 168, 72, 0.28)");
-  grad.addColorStop(1, "rgba(230, 168, 72, 0)");
+  grad.addColorStop(0, "rgba(255, 255, 255, 1)");
+  grad.addColorStop(0.2, "rgba(216, 219, 232, 0.85)");
+  grad.addColorStop(0.5, "rgba(155, 130, 243, 0.28)");
+  grad.addColorStop(1, "rgba(155, 130, 243, 0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 128, 128);
   const texture = new THREE.CanvasTexture(canvas);
@@ -123,28 +123,28 @@ const createHudDialTexture = (): THREE.CanvasTexture => {
   };
 
   // Concentric calibration hairlines
-  strokeCircle(488, 1.5, "rgba(245, 205, 120, 0.34)");
-  strokeCircle(468, 1, "rgba(230, 207, 156, 0.2)");
-  strokeCircle(432, 1.5, "rgba(245, 205, 120, 0.42)", [12, 8]);
-  strokeCircle(392, 1.2, "rgba(167, 139, 250, 0.32)");
-  strokeCircle(358, 1, "rgba(245, 205, 120, 0.28)");
-  strokeCircle(292, 1.5, "rgba(245, 205, 120, 0.32)", [4, 6]);
-  strokeCircle(228, 1, "rgba(245, 205, 120, 0.22)");
+  strokeCircle(488, 1.5, "rgba(216, 220, 232, 0.34)");
+  strokeCircle(468, 1, "rgba(186, 192, 210, 0.2)");
+  strokeCircle(432, 1.5, "rgba(216, 220, 232, 0.42)", [12, 8]);
+  strokeCircle(392, 1.2, "rgba(155, 130, 243, 0.38)");
+  strokeCircle(358, 1, "rgba(216, 220, 232, 0.28)");
+  strokeCircle(292, 1.5, "rgba(196, 200, 214, 0.32)", [4, 6]);
+  strokeCircle(228, 1, "rgba(216, 220, 232, 0.22)");
 
   // Thick segmented HUD arc blocks
   const arcSegments = [
-    { r: 448, w: 9, start: -0.25, end: 0.58, color: "rgba(255, 212, 120, 0.62)" },
-    { r: 448, w: 9, start: 1.05, end: 1.72, color: "rgba(245, 192, 95, 0.48)" },
-    { r: 448, w: 9, start: 2.35, end: 3.1, color: "rgba(255, 212, 120, 0.56)" },
-    { r: 448, w: 9, start: 3.7, end: 4.55, color: "rgba(167, 139, 250, 0.48)" },
-    { r: 448, w: 9, start: 5.05, end: 5.55, color: "rgba(255, 212, 120, 0.42)" },
-    { r: 374, w: 6, start: 0.1, end: 0.92, color: "rgba(255, 224, 152, 0.5)" },
-    { r: 374, w: 6, start: 1.88, end: 2.86, color: "rgba(255, 204, 108, 0.46)" },
-    { r: 374, w: 6, start: 3.38, end: 4.18, color: "rgba(167, 139, 250, 0.45)" },
-    { r: 374, w: 6, start: 4.78, end: 5.65, color: "rgba(255, 212, 120, 0.44)" },
-    { r: 318, w: 12, start: 0.4, end: 0.95, color: "rgba(255, 216, 132, 0.36)" },
-    { r: 318, w: 12, start: 2.25, end: 2.95, color: "rgba(255, 216, 132, 0.32)" },
-    { r: 318, w: 12, start: 4.0, end: 4.82, color: "rgba(167, 139, 250, 0.28)" },
+    { r: 448, w: 9, start: -0.25, end: 0.58, color: "rgba(226, 229, 238, 0.62)" },
+    { r: 448, w: 9, start: 1.05, end: 1.72, color: "rgba(184, 190, 206, 0.48)" },
+    { r: 448, w: 9, start: 2.35, end: 3.1, color: "rgba(226, 229, 238, 0.56)" },
+    { r: 448, w: 9, start: 3.7, end: 4.55, color: "rgba(155, 130, 243, 0.52)" },
+    { r: 448, w: 9, start: 5.05, end: 5.55, color: "rgba(216, 220, 232, 0.42)" },
+    { r: 374, w: 6, start: 0.1, end: 0.92, color: "rgba(232, 235, 244, 0.5)" },
+    { r: 374, w: 6, start: 1.88, end: 2.86, color: "rgba(196, 201, 216, 0.46)" },
+    { r: 374, w: 6, start: 3.38, end: 4.18, color: "rgba(155, 130, 243, 0.48)" },
+    { r: 374, w: 6, start: 4.78, end: 5.65, color: "rgba(216, 220, 232, 0.44)" },
+    { r: 318, w: 12, start: 0.4, end: 0.95, color: "rgba(216, 220, 232, 0.34)" },
+    { r: 318, w: 12, start: 2.25, end: 2.95, color: "rgba(190, 195, 212, 0.3)" },
+    { r: 318, w: 12, start: 4.0, end: 4.82, color: "rgba(155, 130, 243, 0.32)" },
   ];
 
   for (const seg of arcSegments) {
@@ -167,10 +167,10 @@ const createHudDialTexture = (): THREE.CanvasTexture => {
     ctx.lineTo(Math.cos(rad) * r1, Math.sin(rad) * r1);
     ctx.lineWidth = isMajor ? 2.4 : isMid ? 1.6 : 1;
     ctx.strokeStyle = isMajor
-      ? "rgba(255, 224, 152, 0.78)"
+      ? "rgba(235, 238, 246, 0.78)"
       : isMid
-        ? "rgba(245, 205, 120, 0.5)"
-        : "rgba(230, 207, 156, 0.25)";
+        ? "rgba(196, 200, 214, 0.5)"
+        : "rgba(162, 168, 184, 0.25)";
     ctx.stroke();
   }
 
@@ -186,7 +186,7 @@ const createHudDialTexture = (): THREE.CanvasTexture => {
     ctx.lineTo(Math.cos(rad) * r1, Math.sin(rad) * r1);
     ctx.lineWidth = 3;
     ctx.strokeStyle =
-      i % 7 === 0 ? "rgba(167, 139, 250, 0.62)" : "rgba(255, 212, 120, 0.42)";
+      i % 7 === 0 ? "rgba(155, 130, 243, 0.65)" : "rgba(216, 220, 232, 0.42)";
     ctx.stroke();
   }
 
@@ -197,14 +197,14 @@ const createHudDialTexture = (): THREE.CanvasTexture => {
     ctx.moveTo(Math.cos(rad) * 212, Math.sin(rad) * 212);
     ctx.lineTo(Math.cos(rad) * 282, Math.sin(rad) * 282);
     ctx.lineWidth = 1.6;
-    ctx.strokeStyle = "rgba(255, 224, 152, 0.55)";
+    ctx.strokeStyle = "rgba(226, 229, 238, 0.55)";
     ctx.stroke();
 
     ctx.beginPath();
     ctx.moveTo(Math.cos(rad) * 400, Math.sin(rad) * 400);
     ctx.lineTo(Math.cos(rad) * 426, Math.sin(rad) * 426);
     ctx.lineWidth = 2.2;
-    ctx.strokeStyle = "rgba(255, 224, 152, 0.72)";
+    ctx.strokeStyle = "rgba(235, 238, 246, 0.72)";
     ctx.stroke();
   }
 
@@ -212,7 +212,7 @@ const createHudDialTexture = (): THREE.CanvasTexture => {
   ctx.font = '600 18px ui-monospace, SFMono-Regular, Menlo, monospace';
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillStyle = "rgba(255, 232, 178, 0.76)";
+  ctx.fillStyle = "rgba(226, 229, 238, 0.76)";
   for (let deg = 0; deg < 360; deg += 45) {
     const rad = ((deg - 90) * Math.PI) / 180;
     const label = deg.toString().padStart(3, "0");
@@ -247,7 +247,7 @@ const createReticleTexture = (): THREE.CanvasTexture => {
   ctx.setLineDash([6, 10]);
   ctx.arc(0, 0, 238, 0, Math.PI * 2);
   ctx.lineWidth = 1.5;
-  ctx.strokeStyle = "rgba(255, 212, 120, 0.36)";
+  ctx.strokeStyle = "rgba(216, 220, 232, 0.36)";
   ctx.stroke();
   ctx.setLineDash([]);
 
@@ -257,7 +257,7 @@ const createReticleTexture = (): THREE.CanvasTexture => {
     ctx.beginPath();
     ctx.arc(0, 0, 220, base, base + 0.48);
     ctx.lineWidth = 6;
-    ctx.strokeStyle = i % 2 === 0 ? "rgba(255, 224, 152, 0.68)" : "rgba(167, 139, 250, 0.52)";
+    ctx.strokeStyle = i % 2 === 0 ? "rgba(232, 235, 244, 0.68)" : "rgba(155, 130, 243, 0.56)";
     ctx.stroke();
 
     // Inner notch tick
@@ -266,7 +266,7 @@ const createReticleTexture = (): THREE.CanvasTexture => {
     ctx.moveTo(Math.cos(mid) * 194, Math.sin(mid) * 194);
     ctx.lineTo(Math.cos(mid) * 212, Math.sin(mid) * 212);
     ctx.lineWidth = 2;
-    ctx.strokeStyle = "rgba(255, 235, 190, 0.72)";
+    ctx.strokeStyle = "rgba(240, 242, 248, 0.72)";
     ctx.stroke();
   }
 
@@ -274,14 +274,14 @@ const createReticleTexture = (): THREE.CanvasTexture => {
   ctx.beginPath();
   ctx.arc(0, 0, 178, 0, Math.PI * 2);
   ctx.lineWidth = 1;
-  ctx.strokeStyle = "rgba(245, 205, 120, 0.26)";
+  ctx.strokeStyle = "rgba(205, 210, 224, 0.26)";
   ctx.stroke();
 
   for (let i = 0; i < 12; i++) {
     const rad = (i / 12) * Math.PI * 2;
     ctx.beginPath();
     ctx.arc(Math.cos(rad) * 178, Math.sin(rad) * 178, i % 3 === 0 ? 4 : 2.2, 0, Math.PI * 2);
-    ctx.fillStyle = i % 3 === 0 ? "rgba(255, 224, 152, 0.8)" : "rgba(167, 139, 250, 0.6)";
+    ctx.fillStyle = i % 3 === 0 ? "rgba(236, 238, 246, 0.8)" : "rgba(155, 130, 243, 0.65)";
     ctx.fill();
   }
 
@@ -301,9 +301,9 @@ const createBaseEmitterTexture = (): THREE.CanvasTexture => {
 
   const c = size / 2;
   const grad = ctx.createRadialGradient(c, c, 8, c, c, 240);
-  grad.addColorStop(0, "rgba(255, 218, 135, 0.55)");
-  grad.addColorStop(0.28, "rgba(235, 175, 76, 0.22)");
-  grad.addColorStop(0.55, "rgba(167, 139, 250, 0.08)");
+  grad.addColorStop(0, "rgba(226, 229, 238, 0.5)");
+  grad.addColorStop(0.28, "rgba(155, 130, 243, 0.22)");
+  grad.addColorStop(0.55, "rgba(124, 92, 230, 0.08)");
   grad.addColorStop(1, "rgba(0, 0, 0, 0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
@@ -314,7 +314,7 @@ const createBaseEmitterTexture = (): THREE.CanvasTexture => {
     ctx.arc(0, 0, r, 0, Math.PI * 2);
     ctx.lineWidth = idx === 1 ? 2 : 1;
     ctx.strokeStyle =
-      idx === 1 ? "rgba(255, 218, 135, 0.52)" : "rgba(255, 208, 120, 0.28)";
+      idx === 1 ? "rgba(226, 229, 238, 0.5)" : "rgba(155, 130, 243, 0.3)";
     ctx.stroke();
   });
 
@@ -341,18 +341,18 @@ const buildSegmentedRing = (
 };
 
 const MODE_PRESETS = [
-  { primary: 0xf4c45c, secondary: 0xa78bfa, activity: 1.15, spin: 1.15, spread: 1.0 }, // 0: Voice Agent
-  { primary: 0xe6cf9c, secondary: 0x9b82f3, activity: 0.85, spin: 0.85, spread: 1.0 }, // 1: Email Ops
-  { primary: 0xffd275, secondary: 0x8f75ec, activity: 0.92, spin: 0.95, spread: 1.02 }, // 2: Scheduling
-  { primary: 0xf2b84b, secondary: 0xb49afc, activity: 1.0, spin: 1.02, spread: 1.01 }, // 3: Order Desk
+  { primary: 0xe2e5ee, secondary: 0x9b82f3, activity: 1.15, spin: 1.15, spread: 1.0 }, // 0: Receptionist
+  { primary: 0xd8dbe2, secondary: 0x8b6fe8, activity: 0.9, spin: 0.9, spread: 1.0 }, // 1: Lead Capture
+  { primary: 0xebeef5, secondary: 0xa78bfa, activity: 0.98, spin: 0.98, spread: 1.03 }, // 2: Scheduling
+  { primary: 0xc9cedb, secondary: 0x9b82f3, activity: 1.05, spin: 1.05, spread: 1.02 }, // 3: Escalation
 ] as const;
 
 const NETWORK_PRESET = {
-  primary: 0xffd98a,
-  secondary: 0xb49afc,
+  primary: 0xf0f2f8,
+  secondary: 0xa78bfa,
   activity: 1.32,
   spin: 1.25,
-  spread: 1.12,
+  spread: 1.1,
 };
 
 const AiNeuralCore3D = ({
@@ -422,11 +422,11 @@ const AiNeuralCore3D = ({
     layerEmitter.position.y = -2.28;
     root.add(layerEmitter, layerOuterHud, layerInnerHud, layerCore);
 
-    // 1. Central Jarvis holographic plasma sphere (custom GLSL)
-    const primaryCol = new THREE.Color(0xf4c45c);
-    const secondaryCol = new THREE.Color(0xa78bfa);
-    const targetPrimary = new THREE.Color(0xf4c45c);
-    const targetSecondary = new THREE.Color(0xa78bfa);
+    // 1. Central holographic plasma sphere (custom GLSL)
+    const primaryCol = new THREE.Color(0xe2e5ee);
+    const secondaryCol = new THREE.Color(0x9b82f3);
+    const targetPrimary = new THREE.Color(0xe2e5ee);
+    const targetSecondary = new THREE.Color(0x9b82f3);
 
     const coreUniforms = {
       uTime: { value: 0 },
@@ -455,7 +455,7 @@ const AiNeuralCore3D = ({
     const nucleusGeo = trackGeo(new THREE.SphereGeometry(0.24, 24, 24));
     const nucleusMat = trackMat(
       new THREE.MeshBasicMaterial({
-        color: 0xfff3cf,
+        color: 0xffffff,
         transparent: true,
         opacity: 0.92,
         blending: THREE.AdditiveBlending,
@@ -469,7 +469,7 @@ const AiNeuralCore3D = ({
     const innerPrismEdges = trackGeo(new THREE.EdgesGeometry(innerPrismGeo));
     const innerPrismMat = trackMat(
       new THREE.LineBasicMaterial({
-        color: 0xffe096,
+        color: 0xe6e9f2,
         transparent: true,
         opacity: 0.72,
         blending: THREE.AdditiveBlending,
@@ -483,9 +483,9 @@ const AiNeuralCore3D = ({
     const innerShellEdges = trackGeo(new THREE.WireframeGeometry(innerShellGeo));
     const innerShellMat = trackMat(
       new THREE.LineBasicMaterial({
-        color: 0xf4c45c,
+        color: 0x9b82f3,
         transparent: true,
-        opacity: 0.3,
+        opacity: 0.34,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       }),
@@ -497,9 +497,9 @@ const AiNeuralCore3D = ({
     const coreGlowMat = trackMat(
       new THREE.SpriteMaterial({
         map: glowTexture,
-        color: 0xf6c358,
+        color: 0xd8dbe8,
         transparent: true,
-        opacity: 0.52,
+        opacity: 0.48,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       }),
@@ -508,14 +508,14 @@ const AiNeuralCore3D = ({
     coreGlow.scale.set(3.2, 3.2, 1);
     layerCore.add(coreGlow);
 
-    // 2. Jarvis golden synaptic cortex — Fibonacci sphere nodes + dense neural web
+    // 2. Synaptic cortex — Fibonacci sphere nodes + dense neural web
     const synapsePts: THREE.Vector3[] = [];
     const synapseBase = new Float32Array(SYNAPSE_COUNT * 3);
     const synapsePos = new Float32Array(SYNAPSE_COUNT * 3);
     const synapseCols = new Float32Array(SYNAPSE_COUNT * 3);
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-    const goldNodeCol = new THREE.Color(0xffdc8a);
-    const violetNodeCol = new THREE.Color(0xb49afc);
+    const goldNodeCol = new THREE.Color(0xe6e9f2);
+    const violetNodeCol = new THREE.Color(0x9b82f3);
     const tmpColor = new THREE.Color();
 
     for (let i = 0; i < SYNAPSE_COUNT; i++) {
@@ -649,9 +649,9 @@ const AiNeuralCore3D = ({
     // 5. Nested segmented 3D gyroscopic arc rings (NO planets/solar system!)
     const goldArcMat = trackMat(
       new THREE.MeshBasicMaterial({
-        color: 0xf6c96a,
+        color: 0xd8dbe6,
         transparent: true,
-        opacity: 0.66,
+        opacity: 0.64,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         side: THREE.DoubleSide,
@@ -659,9 +659,9 @@ const AiNeuralCore3D = ({
     );
     const brightArcMat = trackMat(
       new THREE.MeshBasicMaterial({
-        color: 0xffe6a8,
+        color: 0xf0f2f8,
         transparent: true,
-        opacity: 0.82,
+        opacity: 0.8,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         side: THREE.DoubleSide,
@@ -669,9 +669,9 @@ const AiNeuralCore3D = ({
     );
     const violetArcMat = trackMat(
       new THREE.MeshBasicMaterial({
-        color: 0xa78bfa,
+        color: 0x9b82f3,
         transparent: true,
-        opacity: 0.44,
+        opacity: 0.48,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         side: THREE.DoubleSide,
@@ -768,7 +768,7 @@ const AiNeuralCore3D = ({
     const shockGeo = trackGeo(new THREE.RingGeometry(0.95, 1.04, 72));
     const shockMat = trackMat(
       new THREE.MeshBasicMaterial({
-        color: 0xffe8b0,
+        color: 0xe6e9f2,
         transparent: true,
         opacity: 0,
         blending: THREE.AdditiveBlending,
@@ -1101,10 +1101,10 @@ const AiNeuralCore3D = ({
       onClick={triggerPulse}
       className={cn("relative aspect-square w-full cursor-pointer select-none", className)}
     >
-      {/* Subtle amber-gold + violet ambient backing visible immediately and if WebGL is unavailable */}
+      {/* Subtle metallic silver + purple ambient backing visible immediately and if WebGL is unavailable */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[14%] -z-10 rounded-full bg-[radial-gradient(circle,rgba(244,196,92,0.28)_0%,rgba(167,139,250,0.16)_46%,transparent_72%)] blur-2xl"
+        className="pointer-events-none absolute inset-[14%] -z-10 rounded-full bg-[radial-gradient(circle,rgba(216,219,226,0.22)_0%,rgba(155,130,243,0.18)_46%,transparent_72%)] blur-2xl"
       />
       <div
         aria-hidden="true"

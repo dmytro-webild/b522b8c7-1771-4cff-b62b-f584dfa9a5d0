@@ -37,8 +37,8 @@ export default function Layout() {
           }}
           contact={[
             {
-              label: "kairossystems.inquiries@gmail.com",
-              href: "mailto:kairossystems.inquiries@gmail.com"
+              label: "inquiries@kairostrading.com",
+              href: "mailto:inquiries@kairostrading.com"
             },
             {
               label: "Call us",

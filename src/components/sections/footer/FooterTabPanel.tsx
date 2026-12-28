@@ -43,7 +43,7 @@ const FooterTabPanel = ({
   pagesTitle = "Pages",
   pages = [{ label: "Home", href: "#" }, { label: "The journey", href: "#" }, { label: "Press", href: "#" }, { label: "Enquiries", href: "#" }],
   socialsTitle = "Follow",
-  socials = [{ label: "X", href: "#" }, { label: "LinkedIn", href: "#" }, { label: "Instagram", href: "#" }],
+  socials = [{ label: "Instagram", handle: "@chuckytradess", href: "https://www.instagram.com/chuckytradess/" }],
   buttonText = "Enquire",
   buttonHref = "#contact",
   legal = [{ label: "Privacy policy", href: "#" }, { label: "Terms", href: "#" }],
@@ -99,9 +99,17 @@ const FooterTabPanel = ({
                     href={href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
-                    className="block text-[length:var(--text-h3)] font-[number:var(--heading-weight)] uppercase leading-[1.05] [font-stretch:78%] transition-opacity duration-[var(--dur-fast)] hover:opacity-60"
+                    aria-label={link.handle ? `${link.label} (${link.handle})` : link.label}
+                    className="group inline-flex flex-col items-center gap-1 transition-opacity duration-[var(--dur-fast)] hover:opacity-60"
                   >
-                    {link.label}
+                    <p className="text-[length:var(--text-h3)] font-[number:var(--heading-weight)] uppercase leading-[1.05] [font-stretch:78%]">
+                      {link.label}
+                    </p>
+                    {link.handle && (
+                      <p className="font-mono text-[length:var(--text-label)] font-medium tracking-[var(--label-tracking)] text-muted-foreground transition-colors duration-[var(--dur-fast)] group-hover:text-foreground">
+                        {link.handle}
+                      </p>
+                    )}
                   </a>
                 )}
               </li>

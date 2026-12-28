@@ -1,5 +1,6 @@
 import HeroShrinkSignedCard from "@/components/sections/hero/HeroShrinkSignedCard";
 import AboutFounderKairos from "@/components/sections/about/AboutFounderKairos";
+import AiAutomationSystems3D from "@/components/sections/features/AiAutomationSystems3D";
 import GallerySidewaysColourRun from "@/components/sections/gallery/GallerySidewaysColourRun";
 import MetricsSignatureCount from "@/components/sections/metrics/MetricsSignatureCount";
 import TestimonialFanStack from "@/components/sections/testimonial/TestimonialFanStack";
@@ -65,6 +66,13 @@ export default function HomePage() {
           ]}
           imageSrc="https://storage.googleapis.com/webild/users/user_3NufkPhRPp6NXGn3iH3dS9xiq3q/uploaded-1798452300764-scjjlzdc.png"
           imageAlt="Founder and CEO of KAIROS Systems LLC in a black turtleneck and blazer"
+        />
+      </div>
+
+      <div id="ai-automation" data-webild-section="AiAutomationSystems3D" data-webild-section-id="AiAutomationSystems3D-1" data-section="ai-automation">
+        <AiAutomationSystems3D
+          ctaHref="#contact-form-portrait"
+          founderHref="#about"
         />
       </div>
 

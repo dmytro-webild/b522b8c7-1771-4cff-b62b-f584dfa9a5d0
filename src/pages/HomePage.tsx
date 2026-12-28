@@ -230,6 +230,86 @@ export default function HomePage() {
             {
               title: "What is the KAIROS edge?",
               description: "Institutional methodology, absolute discipline, and zero emotion."
+            },
+            {
+              title: "How can Chucky Trades help me become a better trader?",
+              description: "Through a structured, institutional-style framework focused on market structure, strict risk management, and disciplined execution without emotion."
+            },
+            {
+              title: "What exactly am I getting when I work with you?",
+              description: "Direct access to our proprietary methodology, execution frameworks, and structured guidance built around discipline. Reach out via the inquiry form for the exact breakdown of what is included."
+            },
+            {
+              title: "Why should I choose you over other trading educators?",
+              description: "We replace guesswork and hype with precise strategy, institutional market structure, and relentless adherence to discipline."
+            },
+            {
+              title: "Do I need any previous trading experience?",
+              description: "No matter your starting point, our approach builds from core execution and risk fundamentals up. Inquire directly to confirm the right starting path for your experience level."
+            },
+            {
+              title: "Can you help me if I'm consistently losing money?",
+              description: "We help identify execution gaps, tighten risk control, and build repeatable rules—though no trading approach eliminates market risk or guarantees profits."
+            },
+            {
+              title: "How much does it cost to work with you?",
+              description: "Pricing and access details are shared directly once we confirm fit. Use the inquiry form below to request current rates."
+            },
+            {
+              title: "What results can I realistically expect?",
+              description: "Trading carries inherent risk and results vary by individual discipline and execution. Our focus is building a structured, repeatable process rather than promising specific returns."
+            },
+            {
+              title: "How quickly can I start seeing improvements?",
+              description: "Progress depends on your starting experience, screen time, and consistency applying the rules. Better risk control and process discipline start from day one."
+            },
+            {
+              title: "Will I receive personal support if I get stuck?",
+              description: "Submit an inquiry to confirm the current level of direct guidance and support available when you join."
+            },
+            {
+              title: "Do you offer one-on-one consultations?",
+              description: "Use the direct inquiry form or call to check current availability for one-on-one sessions and verify fit."
+            },
+            {
+              title: "How much time will I need to dedicate each day?",
+              description: "Commitment varies with the sessions and markets you trade. Inquire directly and we will help outline a realistic routine around your schedule."
+            },
+            {
+              title: "Will I learn how to trade independently?",
+              description: "Yes—the goal is independent market reading, structured planning, and disciplined self-execution rather than relying on alerts alone."
+            },
+            {
+              title: "Do you provide real-time market analysis?",
+              description: "Ask through the direct inquiry form for details on current live coverage and session briefings included with your access."
+            },
+            {
+              title: "What happens after I purchase a membership?",
+              description: "Submit an inquiry to receive the current onboarding steps and access timeline before enrolling."
+            },
+            {
+              title: "Can I cancel if the service isn't right for me?",
+              description: "Cancellation and membership terms are provided before you enroll. Reach out directly through the inquiry form to review the current policy."
+            },
+            {
+              title: "How do I know your strategies actually work?",
+              description: "Our approach emphasizes transparent market structure, strict risk management, and repeatable execution rules. Past outcomes never guarantee future results—inquire directly to learn more about the methodology."
+            },
+            {
+              title: "Do you work with traders who have full-time jobs?",
+              description: "Many traders balance the markets with full-time careers. Reach out with your availability so we can confirm whether your schedule aligns with our approach."
+            },
+            {
+              title: "Can you help me develop a trading plan?",
+              description: "Yes—defining clear setups, risk limits, and execution rules is central to building a disciplined trading plan."
+            },
+            {
+              title: "Do you teach risk management and discipline?",
+              description: "Absolutely. Risk management and absolute discipline sit at the core of the KAIROS methodology."
+            },
+            {
+              title: "How do I get started?",
+              description: "Use the direct inquiry form below to share your trading inquiry and verify fit with CHUCKY TRADES."
             }
           ]}
         />

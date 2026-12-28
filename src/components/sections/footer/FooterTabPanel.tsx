@@ -58,13 +58,22 @@ const FooterTabPanel = ({
       <nav aria-label={title} className={cn("relative z-10 flex flex-col items-center gap-3 text-center", align)}>
         {title && <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">{title}</p>}
         <ul className="flex flex-col items-center gap-1">
-          {links.map((link, index) => (
-            <li key={index}>
-              <a href={link.href ?? "#"} className="block text-[length:var(--text-h3)] font-[number:var(--heading-weight)] uppercase leading-[1.05] [font-stretch:78%] transition-opacity duration-[var(--dur-fast)] hover:opacity-60">
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {links.map((link, index) => {
+            const href = link.href ?? "#";
+            const external = /^https?:\/\//.test(href);
+            return (
+              <li key={index}>
+                <a
+                  href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  className="block text-[length:var(--text-h3)] font-[number:var(--heading-weight)] uppercase leading-[1.05] [font-stretch:78%] transition-opacity duration-[var(--dur-fast)] hover:opacity-60"
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     );

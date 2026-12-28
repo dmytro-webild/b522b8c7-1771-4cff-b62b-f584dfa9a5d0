@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, Instagram } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import JetexTitle from "@/components/kit/JetexTitle";
@@ -8,7 +9,7 @@ import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackgro
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Link = { label: string; href?: string };
+type Link = { label: string; href?: string; handle?: string };
 
 type FooterTabPanelProps = {
   titleHeavy?: string;
@@ -55,22 +56,54 @@ const FooterTabPanel = ({
 
   const linkList = (title: string, links: Link[], align: string) =>
     links.length > 0 && (
-      <nav aria-label={title} className={cn("relative z-10 flex flex-col items-center gap-3 text-center", align)}>
+      <nav aria-label={title} className={cn("relative z-20 flex flex-col items-center gap-3 text-center", align)}>
         {title && <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">{title}</p>}
         <ul className="flex flex-col items-center gap-1">
-          {links.map((link, index) => {
+          {links.map((link) => {
             const href = link.href ?? "#";
             const external = /^https?:\/\//.test(href);
+            const isInstagram = link.label.toLowerCase() === "instagram" || /instagram\.com/i.test(href);
             return (
-              <li key={index}>
-                <a
-                  href={href}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noopener noreferrer" : undefined}
-                  className="block text-[length:var(--text-h3)] font-[number:var(--heading-weight)] uppercase leading-[1.05] [font-stretch:78%] transition-opacity duration-[var(--dur-fast)] hover:opacity-60"
-                >
-                  {link.label}
-                </a>
+              <li key={link.href && link.href !== "#" ? link.href : link.label}>
+                {isInstagram ? (
+                  <a
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    aria-label={link.handle ? `${link.label} (${link.handle})` : link.label}
+                    className="group inline-flex flex-col items-center gap-2.5 text-foreground transition-colors duration-[var(--dur-fast)] hover:text-accent focus-visible:text-accent"
+                  >
+                    <div className="flex size-11 items-center justify-center rounded-[var(--radius-button)] border border-foreground/25 bg-card/60 text-foreground transition-colors duration-[var(--dur-fast)] group-hover:border-accent group-hover:text-accent group-focus-visible:border-accent group-focus-visible:text-accent">
+                      <Instagram aria-hidden="true" className="size-5" strokeWidth={1.6} />
+                    </div>
+                    <div className="inline-flex items-center gap-1">
+                      <p className="text-[length:var(--text-h3)] font-[number:var(--heading-weight)] uppercase leading-[1.05] [font-stretch:78%]">
+                        {link.label}
+                      </p>
+                      {external && (
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="size-4 shrink-0 opacity-70 transition-transform duration-[var(--dur-fast)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          strokeWidth={1.75}
+                        />
+                      )}
+                    </div>
+                    {link.handle && (
+                      <p className="font-mono text-[length:var(--text-label)] font-medium tracking-[var(--label-tracking)] text-muted-foreground transition-colors duration-[var(--dur-fast)] group-hover:text-foreground">
+                        {link.handle}
+                      </p>
+                    )}
+                  </a>
+                ) : (
+                  <a
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    className="block text-[length:var(--text-h3)] font-[number:var(--heading-weight)] uppercase leading-[1.05] [font-stretch:78%] transition-opacity duration-[var(--dur-fast)] hover:opacity-60"
+                  >
+                    {link.label}
+                  </a>
+                )}
               </li>
             );
           })}

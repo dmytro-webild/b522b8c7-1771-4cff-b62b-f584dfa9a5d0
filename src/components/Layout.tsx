@@ -82,6 +82,7 @@ export default function Layout() {
           socials={[
             {
               label: "Instagram",
+              handle: "@chuckytradess",
               href: "https://www.instagram.com/chuckytradess/"
             }
           ]}

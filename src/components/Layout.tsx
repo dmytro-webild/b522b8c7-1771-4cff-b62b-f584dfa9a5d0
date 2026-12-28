@@ -84,6 +84,15 @@ export default function Layout() {
               label: "Instagram",
               handle: "@chuckytradess",
               href: "https://www.instagram.com/chuckytradess/"
+            },
+            {
+              label: "TikTok",
+              handle: "@chuckytradess",
+              href: "https://www.tiktok.com/@chuckytradess"
+            },
+            {
+              label: "Discord",
+              handle: "@chuckytradess"
             }
           ]}
           buttonText="Send Inquiry"

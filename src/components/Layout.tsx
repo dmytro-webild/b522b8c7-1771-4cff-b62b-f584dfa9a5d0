@@ -81,20 +81,8 @@ export default function Layout() {
           socialsTitle="Follow CHUCKY TRADES"
           socials={[
             {
-              label: "X / Twitter",
-              href: "#"
-            },
-            {
-              label: "LinkedIn",
-              href: "#"
-            },
-            {
-              label: "YouTube",
-              href: "#"
-            },
-            {
               label: "Instagram",
-              href: "#"
+              href: "https://www.instagram.com/chuckytradess/"
             }
           ]}
           buttonText="Send Inquiry"

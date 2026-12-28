@@ -102,26 +102,28 @@ const NavbarMonogramSilver = ({
 
   return (
     <>
-      <a
-        ref={logoRef}
-        href="#"
-        aria-label={brand}
-        data-nav-chrome
-        className={cn(
-          "fixed left-[var(--gutter)] top-[1rem] z-[80] flex h-[3rem] items-center transition-colors duration-500 lg:left-[1rem]",
-          open ? "text-deep-foreground" : light.logo ? "text-secondary-foreground" : "text-foreground mix-blend-difference",
-        )}
-      >
-        {logoSrc ? (
-          <img src={logoSrc} alt={brand} decoding="async" className="h-[2.5rem] w-auto max-w-[8rem] object-contain" />
-        ) : (
-          <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" className="size-[2.75rem]">
-            {monogram.map((d, i) => (
-              <path key={i} d={d} stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
-            ))}
-          </svg>
-        )}
-      </a>
+      {(logoSrc || monogram.length > 0) && (
+        <a
+          ref={logoRef}
+          href="#"
+          aria-label={brand}
+          data-nav-chrome
+          className={cn(
+            "fixed left-[var(--gutter)] top-[1rem] z-[80] flex h-[3rem] items-center transition-colors duration-500 lg:left-[1rem]",
+            open ? "text-deep-foreground" : light.logo ? "text-secondary-foreground" : "text-foreground mix-blend-difference",
+          )}
+        >
+          {logoSrc ? (
+            <img src={logoSrc} alt={brand} decoding="async" className="h-[2.5rem] w-auto max-w-[8rem] object-contain" />
+          ) : (
+            <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" className="size-[2.75rem]">
+              {monogram.map((d, i) => (
+                <path key={i} d={d} stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+              ))}
+            </svg>
+          )}
+        </a>
+      )}
 
       <nav aria-label="Main" data-nav-chrome className="fixed right-[var(--gutter)] top-[1rem] z-[80] flex items-center gap-[0.5rem] lg:right-[1rem]">
         {primaryButton && (

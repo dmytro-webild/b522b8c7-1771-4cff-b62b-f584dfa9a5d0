@@ -8,6 +8,7 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarMonogramSilver
           brand="KAIROS Trading"
+          monogram={[]}
           navItems={[
             {
               name: "Overview",

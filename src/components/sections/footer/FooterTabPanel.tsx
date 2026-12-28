@@ -94,7 +94,7 @@ const FooterTabPanel = ({
   socials = [
     { label: "Instagram", handle: "@chuckytradess", href: "https://www.instagram.com/chuckytradess/" },
     { label: "TikTok", handle: "@chuckytradess", href: "https://www.tiktok.com/@chuckytradess" },
-    { label: "Discord", handle: "@chuckytradess" },
+    { label: "Discord", handle: "@chuckytradess", href: "https://discord.gg/RFhJfZsHz" },
   ],
   buttonText = "Enquire",
   buttonHref = "#contact",

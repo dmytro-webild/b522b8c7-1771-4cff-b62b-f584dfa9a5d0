@@ -92,7 +92,8 @@ export default function Layout() {
             },
             {
               label: "Discord",
-              handle: "@chuckytradess"
+              handle: "@chuckytradess",
+              href: "https://discord.gg/RFhJfZsHz"
             }
           ]}
           buttonText="Send Inquiry"

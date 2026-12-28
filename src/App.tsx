@@ -1,6 +1,6 @@
 import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
-import { ReactLenis } from 'lenis/react'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { ReactLenis, useLenis } from 'lenis/react'
 import { routes } from './routes'
 import Layout from './components/Layout'
 import { reportRenderStatus } from './components/kit/renderStatus'
@@ -174,12 +174,51 @@ function useExternalLinksNewTab() {
   }, [])
 }
 
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
+  const lenis = useLenis()
+
+  useEffect(() => {
+    if (hash) {
+      const id = hash.slice(1)
+      let attempts = 0
+      const scrollToHash = () => {
+        const el = document.getElementById(id)
+        if (el) {
+          if (lenis) {
+            lenis.scrollTo(el, { immediate: true })
+          } else {
+            el.scrollIntoView({ behavior: 'auto' })
+          }
+          return
+        }
+        attempts += 1
+        if (attempts < 20) {
+          window.requestAnimationFrame(scrollToHash)
+        }
+      }
+      const timer = window.setTimeout(scrollToHash, 60)
+      return () => window.clearTimeout(timer)
+    }
+
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true })
+    } else {
+      window.scrollTo(0, 0)
+    }
+    return undefined
+  }, [pathname, hash, lenis])
+
+  return null
+}
+
 function App() {
   useWebildSelectionBridge()
   useExternalLinksNewTab()
   useRenderProbe()
   return (
     <ReactLenis root options={{ naiveDimensions: true }}>
+      <ScrollManager />
       <RenderErrorBoundary>
         <Suspense
           fallback={

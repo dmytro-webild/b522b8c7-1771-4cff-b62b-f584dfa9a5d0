@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
@@ -156,18 +157,29 @@ const FooterTabPanel = ({
           {links.map((link) => {
             const href = link.href ?? "#";
             const external = /^https?:\/\//.test(href);
+            const internal = href.startsWith("/");
+            const linkClass = "inline-flex flex-col items-center gap-1 transition-opacity duration-[var(--dur-fast)] hover:opacity-60";
+            const label = (
+              <p className="text-[length:var(--text-h3)] font-[number:var(--heading-weight)] uppercase leading-[1.05] [font-stretch:78%]">
+                {link.label}
+              </p>
+            );
             return (
               <li key={link.href && link.href !== "#" ? link.href : link.label}>
-                <a
-                  href={href}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noopener noreferrer" : undefined}
-                  className="inline-flex flex-col items-center gap-1 transition-opacity duration-[var(--dur-fast)] hover:opacity-60"
-                >
-                  <p className="text-[length:var(--text-h3)] font-[number:var(--heading-weight)] uppercase leading-[1.05] [font-stretch:78%]">
-                    {link.label}
-                  </p>
-                </a>
+                {internal ? (
+                  <Link to={href} className={linkClass}>
+                    {label}
+                  </Link>
+                ) : (
+                  <a
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    className={linkClass}
+                  >
+                    {label}
+                  </a>
+                )}
               </li>
             );
           })}
@@ -348,12 +360,21 @@ const FooterTabPanel = ({
 
           {buttonText && (
             <div className="absolute inset-x-0 bottom-[clamp(1rem,2.6vw,2rem)] z-20 flex justify-center">
-              <a href={buttonHref} className="btn-primary">
-                <p className="btn-label">{buttonText}</p>
-                <svg aria-hidden viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M3 9 L9 3 M4 3 H9 V8" />
-                </svg>
-              </a>
+              {buttonHref.startsWith("/") ? (
+                <Link to={buttonHref} className="btn-primary">
+                  <p className="btn-label">{buttonText}</p>
+                  <svg aria-hidden viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <path d="M3 9 L9 3 M4 3 H9 V8" />
+                  </svg>
+                </Link>
+              ) : (
+                <a href={buttonHref} className="btn-primary">
+                  <p className="btn-label">{buttonText}</p>
+                  <svg aria-hidden viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <path d="M3 9 L9 3 M4 3 H9 V8" />
+                  </svg>
+                </a>
+              )}
             </div>
           )}
         </div>

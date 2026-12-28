@@ -12,28 +12,32 @@ export default function Layout() {
           navItems={[
             {
               name: "Overview",
-              href: "#hero"
+              href: "/#hero"
             },
             {
               name: "Founder",
-              href: "#about"
+              href: "/#about"
             },
             {
               name: "AI Systems",
-              href: "#ai-automation"
+              href: "/#ai-automation"
+            },
+            {
+              name: "Objection Handling",
+              href: "/objection-handling"
             },
             {
               name: "Performance",
-              href: "#metrics-signature-count"
+              href: "/#metrics-signature-count"
             },
             {
               name: "Contact",
-              href: "#contact-form-portrait"
+              href: "/#contact-form-portrait"
             }
           ]}
           primaryButton={{
             text: "Institutional Access",
-            href: "#contact-form-portrait"
+            href: "/#contact-form-portrait"
           }}
           contact={[
             {
@@ -42,11 +46,11 @@ export default function Layout() {
             },
             {
               label: "Call us",
-              href: "#contact-form-portrait"
+              href: "/#contact-form-portrait"
             },
             {
               label: "100 Wall Street, New York, NY 10005",
-              href: "#contact-form-portrait"
+              href: "/#contact-form-portrait"
             }
           ]}
         />
@@ -64,23 +68,27 @@ export default function Layout() {
           pages={[
             {
               label: "Mastery",
-              href: "#hero"
+              href: "/#hero"
             },
             {
               label: "About Founder",
-              href: "#about"
+              href: "/#about"
             },
             {
               label: "AI Systems",
-              href: "#ai-automation"
+              href: "/#ai-automation"
+            },
+            {
+              label: "Objection Handling",
+              href: "/objection-handling"
             },
             {
               label: "Track Record",
-              href: "#metrics-signature-count"
+              href: "/#metrics-signature-count"
             },
             {
               label: "Direct Inquiry",
-              href: "#contact-form-portrait"
+              href: "/#contact-form-portrait"
             }
           ]}
           socialsTitle="Follow CHUCKY TRADES"
@@ -102,7 +110,7 @@ export default function Layout() {
             }
           ]}
           buttonText="Send Inquiry"
-          buttonHref="#contact-form-portrait"
+          buttonHref="/#contact-form-portrait"
           legal={[
             {
               label: "Risk Disclaimer",

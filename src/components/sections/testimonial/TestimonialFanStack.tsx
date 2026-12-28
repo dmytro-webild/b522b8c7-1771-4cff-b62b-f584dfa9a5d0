@@ -13,7 +13,7 @@ type Testimonial = {
   quote: string;
   name: string;
   role?: string;
-  imageSrc: string;
+  imageSrc?: string;
   imageAlt?: string;
 };
 
@@ -34,13 +34,14 @@ const defaultItems: Testimonial[] = [
 
 type FanCardProps = {
   item: Testimonial;
+  index: number;
   offset: number;
   open: MotionValue<number>;
   widen: MotionValue<number>;
   turn: number;
 };
 
-const FanCard = ({ item, offset, open, widen, turn }: FanCardProps) => {
+const FanCard = ({ item, index, offset, open, widen, turn }: FanCardProps) => {
   const kit = useKitMotion();
   const reduce = useReducedMotion();
   const active = offset === 0;
@@ -71,9 +72,49 @@ const FanCard = ({ item, offset, open, widen, turn }: FanCardProps) => {
         Math.abs(offset) > 2 && "hidden lg:block",
       )}
     >
-      <Media src={item.imageSrc} alt={item.imageAlt ?? item.name} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover" />
-      {active && turn > 0 && (
-        <ColorBlockReveal key={turn} src={item.imageSrc} alt="" direction="right" colorClassName="bg-current" inViewMargin="0px" draggable={false} className="absolute inset-0" />
+      {item.imageSrc ? (
+        <>
+          <Media src={item.imageSrc} alt={item.imageAlt ?? item.name} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover" />
+          {active && turn > 0 && (
+            <ColorBlockReveal key={turn} src={item.imageSrc} alt="" direction="right" colorClassName="bg-current" inViewMargin="0px" draggable={false} className="absolute inset-0" />
+          )}
+        </>
+      ) : (
+        <div
+          aria-hidden="true"
+          className={cn(
+            "relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[var(--radius-image)] border bg-gradient-to-b from-card via-deep to-deep p-[clamp(0.75rem,1.4vw,1.35rem)] text-left transition-colors duration-500",
+            active ? "border-accent/50" : "border-foreground/15",
+          )}
+        >
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[length:var(--text-label)] font-medium tracking-[0.18em] text-accent/85">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className={cn("size-1.5 rounded-full transition-colors duration-500", active ? "bg-accent" : "bg-foreground/25")} />
+          </div>
+          <div className="my-auto flex flex-col gap-1 py-1.5 lg:gap-1.5 lg:py-2">
+            <span className="font-serif text-[length:clamp(1.5rem,3vw,2.75rem)] leading-[0.72] text-accent/40">&ldquo;</span>
+            <p className="line-clamp-4 font-serif text-[length:var(--text-small)] italic leading-[1.35] text-foreground/88">
+              {item.quote}
+            </p>
+          </div>
+          <div className="border-t border-foreground/12 pt-[clamp(0.45rem,0.9vw,0.75rem)]">
+            <p className="truncate font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+              {item.role ?? "KAIROS"}
+            </p>
+          </div>
+          {active && turn > 0 && !reduce && (
+            <motion.div
+              key={turn}
+              initial={{ clipPath: "inset(0% 100% 0% 0%)" }}
+              animate={{ clipPath: ["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)", "inset(0% 0% 0% 100%)"] }}
+              transition={{ duration: 0.9, times: [0, 0.45, 1], ease: kit.ease }}
+              className="pointer-events-none absolute inset-0 bg-accent/18"
+            />
+          )}
+        </div>
       )}
     </motion.div>
   );
@@ -128,11 +169,11 @@ const TestimonialFanStack = ({ monogram, heavyTitle = "Trusted", serifTitle = "B
         </div>
         <div
           ref={fanRef}
-          className="relative mt-[clamp(1rem,2vw,1.5rem)] h-[calc(var(--fan-w)*1.4+6.25rem)] w-full [--fan-w:clamp(7.5rem,30vw,10rem)] lg:h-[calc(var(--fan-w)*1.4+9.25rem)] lg:[--fan-w:clamp(10rem,18vw,16.5rem)]"
+          className="relative mt-[clamp(1rem,2vw,1.5rem)] h-[calc(var(--fan-w)*1.4+6.25rem)] w-full [--fan-w:clamp(9rem,34vw,11rem)] lg:h-[calc(var(--fan-w)*1.4+9.25rem)] lg:[--fan-w:clamp(10rem,18vw,16.5rem)]"
         >
           {list.map((item, index) => {
             const relative = (((index - active) % count) + count) % count;
-            return <FanCard key={index} item={item} offset={relative > count / 2 ? relative - count : relative} open={open} widen={widen} turn={turn} />;
+            return <FanCard key={index} item={item} index={index} offset={relative > count / 2 ? relative - count : relative} open={open} widen={widen} turn={turn} />;
           })}
         </div>
         <div aria-live="polite" className="mt-[clamp(1.5rem,3vw,2.5rem)] grid w-full max-w-[32rem] text-center">

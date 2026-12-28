@@ -1,5 +1,5 @@
 import HeroShrinkSignedCard from "@/components/sections/hero/HeroShrinkSignedCard";
-import AboutTwoVoiceStatement from "@/components/sections/about/AboutTwoVoiceStatement";
+import AboutFounderKairos from "@/components/sections/about/AboutFounderKairos";
 import GallerySidewaysColourRun from "@/components/sections/gallery/GallerySidewaysColourRun";
 import MetricsSignatureCount from "@/components/sections/metrics/MetricsSignatureCount";
 import TestimonialFanStack from "@/components/sections/testimonial/TestimonialFanStack";
@@ -44,15 +44,27 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="about" data-webild-section="AboutTwoVoiceStatement" data-webild-section-id="AboutTwoVoiceStatement-1" data-section="about">
-        <AboutTwoVoiceStatement
-          monogram="KT"
-          label="Founder's Promise"
-          text="At KAIROS, every trade is executed with strategy and disciplined control."
-          serifWords={[
-            "strategy",
-            "disciplined"
+      <div id="about" data-webild-section="AboutFounderKairos" data-webild-section-id="AboutFounderKairos-1" data-section="about">
+        <AboutFounderKairos
+          eyebrow="FOUNDER & CEO"
+          headlinePrimary="ABOUT THE"
+          headlineAccent="FOUNDER"
+          lead="I'm the founder of KAIROS Systems LLC, driven by a vision to bring artificial intelligence, automation, and innovative technology together to transform the way people work, build, and grow."
+          paragraphs={[
+            "I believe technology should do more than make life easier. It should eliminate unnecessary work, create opportunities, and give people the freedom to focus on what matters most.",
+            "My approach combines entrepreneurial thinking, forward-thinking technology, and a passion for building intelligent systems that deliver real value."
           ]}
+          principlePrefix="KAIROS was created around one principle:"
+          principleHighlight="Your time is your greatest asset. Use it wisely."
+          closingParagraph="I'm building more than a business. I'm building an ecosystem of intelligent AI tools, automated workflows, and innovative solutions designed to empower entrepreneurs, businesses, and the next generation of digital creators."
+          closingStatement="The future isn't something we wait for. It's something we build."
+          signature="Founder & CEO — KAIROS Systems LLC"
+          featurePanelLines={[
+            "BUILDING TOMORROW.",
+            "AUTOMATING TODAY."
+          ]}
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NufkPhRPp6NXGn3iH3dS9xiq3q/uploaded-1798452300764-scjjlzdc.png"
+          imageAlt="Founder and CEO of KAIROS Systems LLC in a black turtleneck and blazer"
         />
       </div>
 

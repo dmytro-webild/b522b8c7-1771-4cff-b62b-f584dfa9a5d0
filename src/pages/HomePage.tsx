@@ -77,8 +77,8 @@ export default function HomePage() {
           ]}
           items={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/studio-portrait-bearded-male-dressed-blue-jacket-grey-vignette-background_613910-20105.jpg",
-              imageAlt: "Studio portrait of bearded male dressed in a blue jacket over grey vignette background.",
+              imageSrc: "photo://london financial district skyline at dawn",
+              imageAlt: "London financial district skyline at dawn",
               caption: "2024 · London Open Briefing",
               orientation: "landscape"
             },
@@ -89,38 +89,38 @@ export default function HomePage() {
               orientation: "portrait"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/top-executives-working-out-business-strategy-period_1098-19136.jpg",
-              imageAlt: "Top executives working out business strategy for the next period",
+              imageSrc: "photo://empty dark modern glass executive boardroom",
+              imageAlt: "Empty dark modern glass executive boardroom",
               caption: "2024 · Strategic Partner Forum",
               orientation: "landscape"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/stylish-bearded-hipster-male-dressed-suit-sunglasses-dark-grey-background_613910-12487.jpg",
-              imageAlt: "A stylish bearded hipster male dressed in a suit and sunglasses over dark grey background.",
+              imageSrc: "photo://trading desk monitors displaying candlestick charts",
+              imageAlt: "Trading desk monitors displaying candlestick charts",
               caption: "2024 · Risk Architecture Audit",
               orientation: "portrait"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/front-view-young-attractive-male-black-dark-classic-modern-suit-with-beard-blue-space_140725-12737.jpg",
-              imageAlt: "A front view young attractive male in black dark classic modern suit with beard on the blue space",
+              imageSrc: "photo://tokyo city skyscrapers glowing at night",
+              imageAlt: "Tokyo city skyscrapers glowing at night",
               caption: "2025 · Tokyo Volatility Window",
               orientation: "landscape"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/front-view-dissatisfied-handsome-male-suit-standing-white-background_179666-26675.jpg",
-              imageAlt: "Front view dissatisfied handsome male in suit standing on white background",
+              imageSrc: "photo://close up dark financial chart screen",
+              imageAlt: "Close up of dark financial chart screen",
               caption: "2025 · Macro Liquidity Review",
               orientation: "landscape"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/cropped-portrait-relaxed-man-resting-while-sitting-chair-office-smiling-camera-putting-hands-together-isolated-gray_171337-643.jpg",
-              imageAlt: "Cropped portrait of relaxed man resting while sitting on chair in office and smiling on camera putting hands together, isolated over gray",
+              imageSrc: "photo://zurich modern glass architecture at dusk",
+              imageAlt: "Zurich modern glass architecture at dusk",
               caption: "2025 · Zurich Private Summit",
               orientation: "portrait"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/male-business-leader-browsing-online-resources-using-gadgets_1163-5340.jpg",
-              imageAlt: "Male business leader browsing online resources using gadgets",
+              imageSrc: "photo://frankfurt banking district skyline at twilight",
+              imageAlt: "Frankfurt banking district skyline at twilight",
               caption: "2025 · Frankfurt Central Close",
               orientation: "landscape"
             }
@@ -162,51 +162,37 @@ export default function HomePage() {
             {
               quote: "KAIROS changed how I view market execution entirely. Pure precision.",
               name: "Ryan Coleman",
-              role: "Private Investor",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-brutal-bearded-macho-male-dressed-suit-dark-grey-background_613910-1524.jpg",
-              imageAlt: "Portrait of brutal bearded macho male dressed in a suit over dark grey background."
+              role: "Private Investor"
             },
             {
               quote: "The institutional framework gave me clarity during high volatility sessions.",
               name: "Jessica Hughes",
-              role: "Portfolio Manager",
-              imageSrc: "https://img.b2bpic.net/free-photo/business-woman-smiling-close-up_23-2148336937.jpg",
-              imageAlt: "Business woman smiling close up"
+              role: "Portfolio Manager"
             },
             {
               quote: "CHUCKY TRADES provides unmatched market structure analysis and execution detail.",
               name: "Caleb Fletcher",
-              role: "Proprietary Trader",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiling-stylish-bearded-man-with-hairstyle-elegant-retro-gray-suit-bow-tie-posing-studio-isolated-gray-background_613910-20001.jpg",
-              imageAlt: "Smiling stylish bearded man with hairstyle in an elegant retro gray suit and bow tie, posing in a studio. Isolated on a gray background."
+              role: "Proprietary Trader"
             },
             {
               quote: "Flawless risk control strategy and institutional liquidity concepts.",
               name: "Natalie Ramirez",
-              role: "Macro Strategist",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-beautiful-lady-trench-coat-standing-mysteriously-looking-camera_574295-5518.jpg",
-              imageAlt: "Portrait of beautiful lady in trench coat standing and mysteriously looking in camera"
+              role: "Macro Strategist"
             },
             {
               quote: "Transformed my timing on major index moves completely. Remarkable methodology.",
               name: "Connor Price",
-              role: "Active FX Trader",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-bearded-black-man-wool-suit_613910-16027.jpg",
-              imageAlt: "Portrait of bearded black man in a wool suit."
+              role: "Active FX Trader"
             },
             {
               quote: "Refined my execution and disciplined risk management across macro assets.",
               name: "Holly Webb",
-              role: "Capital Allocator",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-successful-female-leader-wearing-glasses_1262-18003.jpg",
-              imageAlt: "man and woman standing together"
+              role: "Capital Allocator"
             },
             {
               quote: "The level of market insight and order flow precision is second to none.",
               name: "Dominic Cross",
-              role: "Equity Trader",
-              imageSrc: "https://img.b2bpic.net/free-photo/studio-shoot-styilish-attractive-man-checkered-suit-glasses-pink-shirt-he-put-one-hand-his-pocket_613910-21618.jpg",
-              imageAlt: "Studio shoot of styilish attractive man in checkered suit, glasses and pink shirt. He put one hand to his pocket."
+              role: "Equity Trader"
             }
           ]}
         />

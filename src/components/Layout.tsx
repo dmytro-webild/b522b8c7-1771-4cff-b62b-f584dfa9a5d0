@@ -57,7 +57,7 @@ export default function Layout() {
         <FooterTabPanel
           titleHeavy="Institutional Edge"
           titleSerif="by CHUCKY TRADES."
-          imageSrc="https://img.b2bpic.net/free-photo/man-portrait-posing-loft-modern-space_158595-5367.jpg"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NufkPhRPp6NXGn3iH3dS9xiq3q/uploaded-1798453068074-btp7g719.png"
           imageAlt="CHUCKY TRADES, Founder of KAIROS Trading"
           pagesTitle="Navigation"
           pages={[

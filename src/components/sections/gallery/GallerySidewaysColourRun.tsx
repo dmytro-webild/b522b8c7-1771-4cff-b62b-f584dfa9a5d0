@@ -54,6 +54,7 @@ const GallerySidewaysColourRun = ({
   const reduce = useReducedMotion();
   const kit = useKitMotion();
   const list = items.slice(0, 12);
+  const isCompact = list.length <= 1;
   const statementAt = Math.ceil(list.length / 2);
 
   let cursor = LEAD;
@@ -74,14 +75,76 @@ const GallerySidewaysColourRun = ({
   const trackWidth = cursor;
   const run = Math.max(trackWidth - 100, 30);
 
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: isCompact ? ["start end", "end start"] : ["start start", "end end"],
+  });
   const x = useTransform(scrollYProgress, [0, 1], ["0vw", `-${run}vw`]);
-  const bgMix = useTransform(scrollYProgress, [0.3, 1], [0, 100]);
-  const inkMix = useTransform(scrollYProgress, [0.5, 0.6], [0, 100]);
+  const bgMix = useTransform(scrollYProgress, isCompact ? [0.35, 0.95] : [0.3, 1], [0, 100]);
+  const inkMix = useTransform(scrollYProgress, isCompact ? [0.55, 0.7] : [0.5, 0.6], [0, 100]);
   usePreloadImages(ref);
   const background = useMotionTemplate`color-mix(in srgb, var(--secondary) ${bgMix}%, transparent)`;
   const color = useMotionTemplate`color-mix(in srgb, var(--secondary-foreground) ${inkMix}%, var(--foreground))`;
   const tone = (reduce ? undefined : { backgroundColor: background, color }) as unknown as MotionStyle;
+
+  if (isCompact) {
+    const single = list[0];
+    return (
+      <motion.section
+        ref={ref}
+        aria-label={ariaLabel ?? statement ?? "Gallery"}
+        data-scene
+        style={tone}
+        className={cn("relative text-foreground", className)}
+      >
+        <div className="mx-auto w-[var(--container)] py-[var(--section-space)]">
+          {single ? (
+            <div className={cn("grid grid-cols-1 items-center gap-[clamp(2.5rem,6vw,5rem)]", statement && "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]")}>
+              <motion.figure
+                initial={reduce ? false : { opacity: 0, y: kit.distance }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                transition={{ duration: kit.base, ease: kit.ease }}
+                className={cn(
+                  "m-0 mx-auto w-full",
+                  statement ? "lg:mx-0" : "lg:mx-auto",
+                  single.orientation === "portrait" ? "max-w-[26rem]" : "max-w-[38rem]",
+                )}
+              >
+                {single.caption && (
+                  <figcaption className="mb-2 text-[length:var(--text-label)] font-medium leading-[1.3]">{single.caption}</figcaption>
+                )}
+                <Media
+                  src={single.imageSrc}
+                  alt={single.imageAlt || single.caption || ""}
+                  loading="lazy"
+                  decoding="async"
+                  className={cn("block w-full rounded-[var(--radius-image)] object-cover", single.orientation === "portrait" ? "aspect-[3/4]" : "aspect-[4/3]")}
+                />
+              </motion.figure>
+              {statement && (
+                <motion.div
+                  initial={reduce ? false : { opacity: 0, y: kit.distance }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                  transition={{ duration: kit.base, ease: kit.ease, delay: 0.08 }}
+                  className="mx-auto max-w-[30rem] lg:mx-0"
+                >
+                  <Statement text={statement} emphasis={statementEmphasis} />
+                </motion.div>
+              )}
+            </div>
+          ) : (
+            statement && (
+              <div className="max-w-[34rem]">
+                <Statement text={statement} emphasis={statementEmphasis} />
+              </div>
+            )
+          )}
+        </div>
+      </motion.section>
+    );
+  }
 
   return (
     <motion.section

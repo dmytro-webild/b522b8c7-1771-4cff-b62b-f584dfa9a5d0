@@ -38,7 +38,7 @@ const TiltCard3D = ({
   const glareY = useSpring(rawGlareY, SPRING);
   const glareOpacity = useSpring(rawGlareOpacity, { stiffness: 180, damping: 26 });
 
-  const glareBg = useMotionTemplate`radial-gradient(280px circle at ${glareX}% ${glareY}%, ${glareColor}, rgba(230, 207, 156, 0.06) 42%, transparent 72%)`;
+  const glareBg = useMotionTemplate`radial-gradient(280px circle at ${glareX}% ${glareY}%, ${glareColor}, rgba(216, 219, 226, 0.06) 42%, transparent 72%)`;
 
   const handleMove = (event: PointerEvent<HTMLDivElement>) => {
     if (reduce || event.pointerType === "touch") return;

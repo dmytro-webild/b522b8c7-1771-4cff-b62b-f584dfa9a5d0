@@ -2,42 +2,48 @@ import { Outlet } from "react-router-dom";
 import NavbarMonogramSilver from "@/components/navbars/NavbarMonogramSilver";
 import FooterTabPanel from "@/components/sections/footer/FooterTabPanel";
 
+const VANTA_MONOGRAM = ["M18 22 L50 82 L82 22", "M32 22 L50 56 L68 22"];
+
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="silver" data-card="filled" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarMonogramSilver
-          brand="KAIROS Trading"
-          monogram={[]}
+          brand="VANTA AUTOMATION"
+          monogram={VANTA_MONOGRAM}
           navItems={[
             {
               name: "Overview",
               href: "/#hero"
             },
             {
-              name: "Founder",
-              href: "/#about"
+              name: "The Problem",
+              href: "/#problem"
             },
             {
-              name: "AI Systems",
-              href: "/#ai-automation"
+              name: "Our Solution",
+              href: "/#solution"
+            },
+            {
+              name: "How It Works",
+              href: "/#how-it-works"
+            },
+            {
+              name: "Features",
+              href: "/#features"
+            },
+            {
+              name: "Interactive Demo",
+              href: "/#demo"
             },
             {
               name: "Objection Handling",
               href: "/objection-handling"
-            },
-            {
-              name: "Performance",
-              href: "/#metrics-signature-count"
-            },
-            {
-              name: "Contact",
-              href: "/#contact-form-portrait"
             }
           ]}
           primaryButton={{
-            text: "Institutional Access",
-            href: "/#contact-form-portrait"
+            text: "Book Free Demo",
+            href: "/#book-demo"
           }}
           contact={[
             {
@@ -45,12 +51,12 @@ export default function Layout() {
               href: "mailto:kairossystems.inquiries@gmail.com"
             },
             {
-              label: "Call us",
-              href: "/#contact-form-portrait"
+              label: "Book Your Free Demo",
+              href: "/#book-demo"
             },
             {
-              label: "100 Wall Street, New York, NY 10005",
-              href: "/#contact-form-portrait"
+              label: "A Kairos Systems LLC Company",
+              href: "/#hero"
             }
           ]}
         />
@@ -60,64 +66,63 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterTabPanel
-          titleHeavy="Institutional Edge"
-          titleSerif="by CHUCKY TRADES."
+          brand="A Kairos Systems LLC Company"
+          titleHeavy="VANTA"
+          titleSerif="Automation."
           imageSrc="https://storage.googleapis.com/webild/users/user_3NufkPhRPp6NXGn3iH3dS9xiq3q/uploaded-1798453068074-btp7g719.png"
-          imageAlt="CHUCKY TRADES, Founder of KAIROS Trading"
+          imageAlt="Dark metallic architectural visual representing VANTA AUTOMATION"
           pagesTitle="Navigation"
           pages={[
             {
-              label: "Mastery",
+              label: "Overview",
               href: "/#hero"
             },
             {
-              label: "About Founder",
-              href: "/#about"
+              label: "The Problem",
+              href: "/#problem"
             },
             {
-              label: "AI Systems",
-              href: "/#ai-automation"
+              label: "Solution",
+              href: "/#solution"
+            },
+            {
+              label: "How It Works",
+              href: "/#how-it-works"
+            },
+            {
+              label: "Features",
+              href: "/#features"
+            },
+            {
+              label: "AI Demo",
+              href: "/#demo"
             },
             {
               label: "Objection Handling",
               href: "/objection-handling"
-            },
-            {
-              label: "Track Record",
-              href: "/#metrics-signature-count"
-            },
-            {
-              label: "Direct Inquiry",
-              href: "/#contact-form-portrait"
             }
           ]}
-          socialsTitle="Follow CHUCKY TRADES"
+          socialsTitle="Direct Inquiries"
           socials={[
             {
-              label: "Instagram",
-              handle: "@chuckytradess",
-              href: "https://www.instagram.com/chuckytradess/"
-            },
-            {
-              label: "TikTok",
-              handle: "@chuckytradess",
-              href: "https://www.tiktok.com/@chuckytradess"
-            },
-            {
-              label: "Discord",
-              handle: "@chuckytradess",
-              href: "https://discord.gg/RFhJfZsHz"
+              label: "Email",
+              handle: "kairossystems.inquiries@gmail.com",
+              href: "mailto:kairossystems.inquiries@gmail.com"
             }
           ]}
-          buttonText="Send Inquiry"
-          buttonHref="/#contact-form-portrait"
+          buttonText="Book Your Free Demo"
+          buttonHref="/#book-demo"
           legal={[
             {
-              label: "Risk Disclaimer",
-              href: "#"
+              label: "Kairos Systems LLC",
+              href: "/#hero"
             },
             {
               label: "Privacy Policy",
+              href: "#"
+            },
+            {
+              label: "Terms",
               href: "#"
             }
           ]}

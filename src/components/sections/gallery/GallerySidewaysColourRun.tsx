@@ -25,9 +25,9 @@ const STATEMENT_W = 26;
 const clean = (word: string) => word.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 const defaultItems: GalleryItem[] = [
-  { imageSrc: "https://img.b2bpic.net/free-photo/multinational-group-colleagues-looking-laptop-screen-work-meeting-office_1098-20242.jpg", caption: "2024 · Arrival day", orientation: "landscape" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/minsk-belarus-dec-15-2021-car-bodies-are-assembly-line-factory-production-cars-modern-automotive-industry-car-being-checked-before-being-painted-hightech-enterprise_645730-813.jpg", caption: "2025 · The coast", orientation: "portrait" },
-  { imageSrc: "https://images.pexels.com/photos/3171837/pexels-photo-3171837.jpeg?auto=compress&w=1200", caption: "2025 · Dinner on board", orientation: "landscape" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/pleased-young-female-call-center-operator-wearing-headset-sitting-table-with-office-tools-holding-hands-together-isolated-white-wall_141793-129722.jpg", caption: "2024 · Arrival day", orientation: "landscape" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/futuristic-backdrop-blue-abstract-molecular-motion-generated-by-ai_188544-28147.jpg", caption: "2025 · The coast", orientation: "portrait" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/front-view-delivery-man-with-packagaes_23-2148684747.jpg", caption: "2025 · Dinner on board", orientation: "landscape" },
 ];
 
 const Statement = ({ text, emphasis }: { text: string; emphasis: string[] }) => {

@@ -25,8 +25,8 @@ const STATEMENT_W = 26;
 const clean = (word: string) => word.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 const defaultItems: GalleryItem[] = [
-  { imageSrc: "https://images.pexels.com/photos/1268855/pexels-photo-1268855.jpeg?auto=compress&w=1200", caption: "2024 · Arrival day", orientation: "landscape" },
-  { imageSrc: "https://images.pexels.com/photos/1268871/pexels-photo-1268871.jpeg?auto=compress&w=1200", caption: "2025 · The coast", orientation: "portrait" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/multinational-group-colleagues-looking-laptop-screen-work-meeting-office_1098-20242.jpg", caption: "2024 · Arrival day", orientation: "landscape" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/minsk-belarus-dec-15-2021-car-bodies-are-assembly-line-factory-production-cars-modern-automotive-industry-car-being-checked-before-being-painted-hightech-enterprise_645730-813.jpg", caption: "2025 · The coast", orientation: "portrait" },
   { imageSrc: "https://images.pexels.com/photos/3171837/pexels-photo-3171837.jpeg?auto=compress&w=1200", caption: "2025 · Dinner on board", orientation: "landscape" },
 ];
 

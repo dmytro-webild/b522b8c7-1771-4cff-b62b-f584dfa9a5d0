@@ -27,9 +27,9 @@ type TestimonialFanStackProps = {
 };
 
 const defaultItems: Testimonial[] = [
-  { quote: "Every detail was handled before we thought to ask.", name: "Client name", role: "Client role", imageSrc: "https://img.b2bpic.net/free-photo/young-businessman-sitting-front-window-typing-laptop_23-2147937532.jpg" },
-  { quote: "Calm, exact and always one step ahead.", name: "Client name", role: "Client role", imageSrc: "https://img.b2bpic.net/free-photo/indoor-shot-blonde-female-having-business-conversation-with-colleague_273609-4706.jpg" },
-  { quote: "The only team we trust with our time.", name: "Client name", role: "Client role", imageSrc: "https://img.b2bpic.net/free-photo/professional-woman-reviewing-financial-charts_482257-121180.jpg" },
+  { quote: "Every detail was handled before we thought to ask.", name: "Client name", role: "Client role", imageSrc: "https://img.b2bpic.net/free-photo/smiling-business-woman-suit-sitting-online-meeting-from-laptop-using-headphones-looking_1258-118009.jpg" },
+  { quote: "Calm, exact and always one step ahead.", name: "Client name", role: "Client role", imageSrc: "https://img.b2bpic.net/free-photo/smart-woman-laughing-while-talking-phone_1157-1952.jpg" },
+  { quote: "The only team we trust with our time.", name: "Client name", role: "Client role", imageSrc: "https://img.b2bpic.net/free-photo/schedule-organization-planning-list-concept_53876-147954.jpg" },
 ];
 
 type FanCardProps = {

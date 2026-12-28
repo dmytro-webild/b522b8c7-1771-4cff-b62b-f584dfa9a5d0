@@ -27,10 +27,6 @@ export default function Layout() {
               href: "#metrics-signature-count"
             },
             {
-              name: "Client Reviews",
-              href: "#testimonial"
-            },
-            {
               name: "Contact",
               href: "#contact-form-portrait"
             }

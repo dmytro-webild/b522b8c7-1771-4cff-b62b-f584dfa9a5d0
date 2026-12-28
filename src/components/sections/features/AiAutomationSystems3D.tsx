@@ -694,11 +694,11 @@ const AiAutomationSystems3D = ({
               {/* Soft volumetric halo rings behind the WebGL stage */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.2)_0%,rgba(230,207,156,0.06)_48%,transparent_72%)] blur-2xl"
+                className="pointer-events-none absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(244,196,92,0.2)_0%,rgba(139,92,246,0.14)_46%,transparent_72%)] blur-2xl"
               />
               <AiNeuralCore3D
                 activeIndex={currentTab.nodeIndex}
-                ariaLabel={`3D neural agent core highlighting ${currentTab.label}`}
+                ariaLabel={`3D Jarvis-style holographic AI interface highlighting ${currentTab.label}`}
                 className="size-full"
               />
 

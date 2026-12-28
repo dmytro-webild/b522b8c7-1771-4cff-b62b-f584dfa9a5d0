@@ -1,5 +1,6 @@
 import HeroShrinkSignedCard from "@/components/sections/hero/HeroShrinkSignedCard";
 import AboutFounderKairos from "@/components/sections/about/AboutFounderKairos";
+import AiAutomationSystems3D from "@/components/sections/features/AiAutomationSystems3D";
 import GallerySidewaysColourRun from "@/components/sections/gallery/GallerySidewaysColourRun";
 import MetricsSignatureCount from "@/components/sections/metrics/MetricsSignatureCount";
 import TestimonialFanStack from "@/components/sections/testimonial/TestimonialFanStack";
@@ -68,6 +69,13 @@ export default function HomePage() {
         />
       </div>
 
+      <div id="ai-automation" data-webild-section="AiAutomationSystems3D" data-webild-section-id="AiAutomationSystems3D-1" data-section="ai-automation">
+        <AiAutomationSystems3D
+          ctaHref="#contact-form-portrait"
+          founderHref="#about"
+        />
+      </div>
+
       <div id="gallery" data-webild-section="GallerySidewaysColourRun" data-webild-section-id="GallerySidewaysColourRun-1" data-section="gallery" data-scene data-gallery>
         <GallerySidewaysColourRun
           statement="Mastered market precision and execution across every global session."
@@ -95,32 +103,32 @@ export default function HomePage() {
               orientation: "landscape"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/male-financial-advisor-examines-monthly-income-expenses_482257-119642.jpg",
-              imageAlt: "Male financial advisor examines monthly income and expenses",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-coding-software-tablet-server-room_482257-118186.jpg",
+              imageAlt: "Close up of coding software on tablet in server room",
               caption: "2024 · Risk Architecture Audit",
               orientation: "portrait"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-beautiful-city-landscape_23-2149444957.jpg",
-              imageAlt: "High angle beautiful city landscape",
+              imageSrc: "https://img.b2bpic.net/free-photo/blue-light-optic-fiber_23-2148779316.jpg",
+              imageAlt: "Blue light optic fiber",
               caption: "2025 · Tokyo Volatility Window",
               orientation: "landscape"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/isolated-copy-space-screen-running-laptop-fintech-annual-reports_482257-126520.jpg",
-              imageAlt: "Isolated copy space screen running on laptop next to fintech annual reports",
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-equipped-computer-lab_23-2149241203.jpg",
+              imageAlt: "Modern and equipped computer lab",
               caption: "2025 · Macro Liquidity Review",
               orientation: "landscape"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/skyscrapers-cloudy-sky_417767-592.jpg",
-              imageAlt: "Skyscrapers, cloudy sky",
+              imageSrc: "https://img.b2bpic.net/free-photo/closeup-entrepreneur-holding-tablet-computer-with-marketing-statistics-screen-multiethnic-businesspeople-working-marketing-project-sharing-paper-with-company-turnover-business-meeting_482257-37046.jpg",
+              imageAlt: "Closeup of entrepreneur holding tablet computer with marketing statistics on screen. Multiethnic businesspeople working ",
               caption: "2025 · Zurich Private Summit",
               orientation: "portrait"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/montreal-river-dusk_649448-3138.jpg",
-              imageAlt: "Montreal over river at dusk",
+              imageSrc: "https://img.b2bpic.net/free-photo/representation-user-experience-interface-design_23-2150165975.jpg",
+              imageAlt: "Representation of user experience and interface design",
               caption: "2025 · Frankfurt Central Close",
               orientation: "landscape"
             }

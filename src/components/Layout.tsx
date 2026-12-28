@@ -18,6 +18,10 @@ export default function Layout() {
               href: "#about"
             },
             {
+              name: "AI Systems",
+              href: "#ai-automation"
+            },
+            {
               name: "Performance",
               href: "#metrics-signature-count"
             },
@@ -68,6 +72,10 @@ export default function Layout() {
             {
               label: "About Founder",
               href: "#about"
+            },
+            {
+              label: "AI Systems",
+              href: "#ai-automation"
             },
             {
               label: "Track Record",

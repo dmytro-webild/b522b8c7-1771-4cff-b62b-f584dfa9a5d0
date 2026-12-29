@@ -164,9 +164,9 @@ const VantaHero = ({ introDelay = 0.2, className }: VantaHeroProps) => {
               </a>
               <a
                 href="#demo"
-                className="btn-secondary min-h-[3.1rem] border border-border bg-card/55 px-6 text-[0.875rem] tracking-[0.06em] text-foreground backdrop-blur-md hover:border-primary/55 hover:bg-card"
+                className="btn-secondary liquid-glass-subtle liquid-glass-subtle-hover min-h-[3.1rem] rounded-[var(--radius-button)] px-6 text-[0.875rem] tracking-[0.06em] text-foreground"
               >
-                <Play aria-hidden="true" className="size-3.5 text-accent" />
+                <Play aria-hidden="true" className="size-3.5 text-[#e8d5a8]" />
                 <span className="btn-label">Interactive AI Demo</span>
               </a>
             </motion.div>
@@ -191,9 +191,9 @@ const VantaHero = ({ introDelay = 0.2, className }: VantaHeroProps) => {
                 className="size-full"
               />
 
-              {/* Subtle architectural HUD callouts */}
-              <div className="pointer-events-none absolute left-1 top-6 rounded-[var(--radius-image)] border border-primary/20 bg-deep/70 px-3 py-2 backdrop-blur-md sm:left-3">
-                <p className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-accent">
+              {/* Subtle Liquid Glass architectural HUD callouts */}
+              <div className="liquid-glass-subtle pointer-events-none absolute left-1 top-6 rounded-[var(--radius-image)] px-3.5 py-2.5 sm:left-3">
+                <p className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-[#e8d5a8]">
                   Voice Reception
                 </p>
                 <p className="mt-0.5 font-mono text-[length:var(--text-small)] font-semibold text-foreground">
@@ -201,7 +201,7 @@ const VantaHero = ({ introDelay = 0.2, className }: VantaHeroProps) => {
                 </p>
               </div>
 
-              <div className="pointer-events-none absolute bottom-6 right-1 rounded-[var(--radius-image)] border border-accent/25 bg-deep/70 px-3 py-2 text-right backdrop-blur-md sm:right-3">
+              <div className="liquid-glass-subtle pointer-events-none absolute bottom-6 right-1 rounded-[var(--radius-image)] px-3.5 py-2.5 text-right sm:right-3">
                 <p className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-muted-foreground">
                   Core Workflow
                 </p>
@@ -215,7 +215,7 @@ const VantaHero = ({ introDelay = 0.2, className }: VantaHeroProps) => {
       </motion.div>
 
       {/* Bottom Capability Bar */}
-      <div className="relative border-t border-border/80 bg-deep/65 backdrop-blur-md">
+      <div className="relative border-t border-white/12 bg-deep/35 backdrop-blur-xl">
         <div className="mx-auto flex w-[var(--container)] flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {CAPABILITY_STRIP.map((item) => (

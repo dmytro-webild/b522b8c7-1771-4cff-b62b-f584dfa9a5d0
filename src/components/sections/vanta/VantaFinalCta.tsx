@@ -62,8 +62,8 @@ const VantaFinalCta = ({
       </div>
 
       <div className="relative mx-auto w-[var(--container)]">
-        <div className="overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-primary/35 via-border to-accent/35 p-px shadow-[0_2rem_5rem_-1.5rem_rgba(0,0,0,0.95)]">
-          <div className="grid grid-cols-1 gap-[clamp(2.5rem,5vw,4.5rem)] rounded-[calc(var(--radius-card)-1px)] bg-card/95 p-[clamp(1.65rem,4vw,3.5rem)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
+        <div className="liquid-glass-strong overflow-hidden">
+          <div className="grid grid-cols-1 gap-[clamp(2.5rem,5vw,4.5rem)] p-[clamp(1.65rem,4vw,3.5rem)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
             {/* Left Copy Column */}
             <div className="flex flex-col gap-[clamp(1.4rem,2.4vw,2rem)]">
               <motion.div {...fadeUp(0)} className="flex items-center gap-3">
@@ -117,7 +117,7 @@ const VantaFinalCta = ({
               <motion.ul {...fadeUp(0.2)} className="flex flex-col gap-3 pt-1">
                 {DEMO_EXPECTATIONS.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <div className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-accent/15 text-accent">
+                    <div className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-[#dac086]/45 bg-[#dac086]/12 text-[#e8d5a8]">
                       <Check aria-hidden="true" className="size-3" />
                     </div>
                     <p className="text-[length:var(--text-small)] font-light leading-[1.58] text-foreground/88">
@@ -129,16 +129,16 @@ const VantaFinalCta = ({
 
               <motion.div
                 {...fadeUp(0.26)}
-                className="mt-2 flex flex-col gap-2 border-t border-border/80 pt-5"
+                className="mt-2 flex flex-col gap-2 border-t border-white/10 pt-5"
               >
                 <p className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-muted-foreground">
                   Direct Inquiries · Kairos Systems LLC
                 </p>
                 <a
                   href="mailto:kairossystems.inquiries@gmail.com"
-                  className="inline-flex w-fit items-center gap-2 text-[length:var(--text-small)] font-medium text-primary transition-colors hover:text-accent"
+                  className="inline-flex w-fit items-center gap-2 text-[length:var(--text-small)] font-medium text-primary transition-colors hover:text-[#e8d5a8]"
                 >
-                  <Mail aria-hidden="true" className="size-4 text-accent" />
+                  <Mail aria-hidden="true" className="size-4 text-[#e8d5a8]" />
                   <span>kairossystems.inquiries@gmail.com</span>
                 </a>
               </motion.div>
@@ -148,7 +148,7 @@ const VantaFinalCta = ({
             <motion.form
               {...fadeUp(0.16)}
               onSubmit={form.onSubmit}
-              className="flex flex-col gap-5 rounded-[var(--radius-card)] border border-border bg-deep/85 p-[clamp(1.35rem,2.6vw,2.2rem)]"
+              className="liquid-glass-subtle flex flex-col gap-5 overflow-hidden p-[clamp(1.35rem,2.6vw,2.2rem)]"
             >
               {form.honeypot}
 
@@ -166,7 +166,7 @@ const VantaFinalCta = ({
                     type="text"
                     required
                     placeholder="Your full name"
-                    className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
+                    className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-white/15 bg-white/[0.045] px-3.5 text-[length:var(--text-small)] text-foreground outline-none backdrop-blur-md transition-colors placeholder:text-muted-foreground/60 focus:border-[#dac086]/65 focus:bg-white/[0.07]"
                   />
                 </div>
 
@@ -183,7 +183,7 @@ const VantaFinalCta = ({
                     type="text"
                     required
                     placeholder="Your company name"
-                    className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
+                    className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-white/15 bg-white/[0.045] px-3.5 text-[length:var(--text-small)] text-foreground outline-none backdrop-blur-md transition-colors placeholder:text-muted-foreground/60 focus:border-[#dac086]/65 focus:bg-white/[0.07]"
                   />
                 </div>
               </div>
@@ -202,7 +202,7 @@ const VantaFinalCta = ({
                     type="email"
                     required
                     placeholder=""
-                    className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
+                    className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-white/15 bg-white/[0.045] px-3.5 text-[length:var(--text-small)] text-foreground outline-none backdrop-blur-md transition-colors placeholder:text-muted-foreground/60 focus:border-[#dac086]/65 focus:bg-white/[0.07]"
                   />
                 </div>
 
@@ -219,7 +219,7 @@ const VantaFinalCta = ({
                     type="tel"
                     required
                     placeholder=""
-                    className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
+                    className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-white/15 bg-white/[0.045] px-3.5 text-[length:var(--text-small)] text-foreground outline-none backdrop-blur-md transition-colors placeholder:text-muted-foreground/60 focus:border-[#dac086]/65 focus:bg-white/[0.07]"
                   />
                 </div>
               </div>
@@ -237,9 +237,9 @@ const VantaFinalCta = ({
                   required
                   value={industry}
                   onChange={(event) => setIndustry(event.target.value)}
-                  className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors focus:border-accent/65"
+                  className="min-h-[2.75rem] w-full rounded-[var(--radius-image)] border border-white/15 bg-white/[0.045] px-3.5 text-[length:var(--text-small)] text-foreground outline-none backdrop-blur-md transition-colors focus:border-[#dac086]/65 focus:bg-white/[0.07]"
                 >
-                  <option value="" disabled>
+                  <option value="" disabled className="bg-card text-muted-foreground">
                     Select your industry
                   </option>
                   {INDUSTRY_OPTIONS.map((option) => (
@@ -262,7 +262,7 @@ const VantaFinalCta = ({
                   name="message"
                   rows={3}
                   placeholder="Share your call volume, repetitive workflows, scheduling needs, or custom system goals..."
-                  className="w-full resize-none rounded-[var(--radius-image)] border border-border bg-card/75 px-3.5 py-2.5 text-[length:var(--text-small)] text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-accent/65"
+                  className="w-full resize-none rounded-[var(--radius-image)] border border-white/15 bg-white/[0.045] px-3.5 py-2.5 text-[length:var(--text-small)] text-foreground outline-none backdrop-blur-md transition-colors placeholder:text-muted-foreground/60 focus:border-[#dac086]/65 focus:bg-white/[0.07]"
                 />
               </div>
 
@@ -288,7 +288,7 @@ const VantaFinalCta = ({
                 {form.sent && (
                   <p
                     role="status"
-                    className="rounded-[var(--radius-image)] border border-accent/35 bg-accent/10 px-3.5 py-2.5 text-[length:var(--text-small)] text-foreground"
+                    className="liquid-glass-subtle rounded-[var(--radius-image)] px-3.5 py-2.5 text-[length:var(--text-small)] text-foreground"
                   >
                     Thank you. Your consultation request has been received by Kairos Systems. We will follow up shortly.
                   </p>
@@ -304,7 +304,7 @@ const VantaFinalCta = ({
                 )}
 
                 <div className="flex items-center gap-2 text-[0.75rem] text-muted-foreground">
-                  <ShieldCheck aria-hidden="true" className="size-3.5 shrink-0 text-accent" />
+                  <ShieldCheck aria-hidden="true" className="size-3.5 shrink-0 text-[#e8d5a8]" />
                   <span>No obligation. Every automation system is tailored to your operations.</span>
                 </div>
               </div>

@@ -163,9 +163,9 @@ const VantaProblem = () => {
 
           <motion.div
             {...fadeUp(0.14)}
-            className="relative overflow-hidden rounded-[var(--radius-card)] border border-border bg-card p-px shadow-[0_1.75rem_4rem_-1.5rem_rgba(0,0,0,0.9)]"
+            className="liquid-glass-strong overflow-hidden p-1.5"
           >
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[calc(var(--radius-card)-1px)]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[calc(var(--radius-card)-4px)]">
               <Media
                 src="https://img.b2bpic.net/free-photo/truck-logistics-operation-dusk_23-2151468834.jpg"
                 alt="Truck and logistics operation at dusk"
@@ -175,13 +175,13 @@ const VantaProblem = () => {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/25 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-deep/85 via-deep/20 to-transparent"
               />
-              <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-[var(--radius-image)] border border-primary/15 bg-deep/75 px-4 py-3 backdrop-blur-md">
+              <div className="liquid-glass-subtle absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-[var(--radius-image)] px-4 py-3">
                 <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-foreground">
                   Dispatch Reality
                 </p>
-                <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-accent">
+                <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-[#e8d5a8]">
                   No Unanswered Lines
                 </p>
               </div>
@@ -197,10 +197,10 @@ const VantaProblem = () => {
               <motion.article
                 key={point.id}
                 {...fadeUp(0.06 + idx * 0.06)}
-                className="group relative flex h-full flex-col gap-5 rounded-[var(--radius-card)] border border-border bg-card/85 p-[clamp(1.35rem,2.2vw,1.75rem)] transition-colors duration-300 hover:border-primary/35 hover:bg-card"
+                className="liquid-glass liquid-glass-hover group flex h-full flex-col gap-5 overflow-hidden p-[clamp(1.35rem,2.2vw,1.75rem)]"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <div className="flex size-10 items-center justify-center rounded-[var(--radius-image)] border border-primary/20 bg-secondary text-primary transition-colors duration-300 group-hover:border-accent/45 group-hover:text-accent">
+                  <div className="liquid-glass-subtle flex size-10 items-center justify-center rounded-[var(--radius-image)] text-primary transition-colors duration-300 group-hover:text-[#e8d5a8]">
                     <Icon aria-hidden="true" className="size-4" />
                   </div>
                   <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.2em] text-muted-foreground">
@@ -224,25 +224,25 @@ const VantaProblem = () => {
         {/* Grounded Operational Comparison Matrix (Zero Invented Stats) */}
         <motion.div
           {...fadeUp(0.12)}
-          className="overflow-hidden rounded-[var(--radius-card)] border border-border bg-card/75"
+          className="liquid-glass-strong overflow-hidden"
         >
-          <div className="grid grid-cols-1 border-b border-border bg-secondary/70 px-5 py-3.5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1.05fr)] md:gap-6 md:px-7">
+          <div className="grid grid-cols-1 border-b border-white/10 bg-white/[0.04] px-5 py-3.5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1.05fr)] md:gap-6 md:px-7">
             <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               Workflow Stage
             </p>
             <p className="hidden font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.18em] text-muted-foreground md:block">
               Voicemail / Basic Answering
             </p>
-            <p className="hidden font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.18em] text-accent md:block">
+            <p className="hidden font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.18em] text-[#e8d5a8] md:block">
               Vanta AI Receptionist
             </p>
           </div>
 
-          <div className="divide-y divide-border/80">
+          <div className="divide-y divide-white/[0.08]">
             {COMPARISON_ROWS.map((row) => (
               <div
                 key={row.id}
-                className="grid grid-cols-1 gap-3 px-5 py-4 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1.05fr)] md:items-center md:gap-6 md:px-7"
+                className="grid grid-cols-1 gap-3 px-5 py-4 transition-colors duration-300 hover:bg-white/[0.03] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1.05fr)] md:items-center md:gap-6 md:px-7"
               >
                 <p className="text-[length:var(--text-small)] font-semibold text-foreground">
                   {row.label}
@@ -257,11 +257,11 @@ const VantaProblem = () => {
                   </div>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <p className="font-mono text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-accent md:hidden">
+                  <p className="font-mono text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-[#e8d5a8] md:hidden">
                     Vanta AI Receptionist
                   </p>
                   <div className="flex items-start gap-2.5 text-[length:var(--text-small)] text-foreground/95">
-                    <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
+                    <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#e8d5a8]" />
                     <span>{row.vanta}</span>
                   </div>
                 </div>

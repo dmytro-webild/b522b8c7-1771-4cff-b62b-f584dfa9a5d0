@@ -38,7 +38,7 @@ const TiltCard3D = ({
   const glareY = useSpring(rawGlareY, SPRING);
   const glareOpacity = useSpring(rawGlareOpacity, { stiffness: 180, damping: 26 });
 
-  const glareBg = useMotionTemplate`radial-gradient(280px circle at ${glareX}% ${glareY}%, ${glareColor}, rgba(216, 219, 226, 0.06) 42%, transparent 72%)`;
+  const glareBg = useMotionTemplate`radial-gradient(300px circle at ${glareX}% ${glareY}%, ${glareColor}, rgba(218, 192, 134, 0.08) 38%, rgba(255, 255, 255, 0.04) 55%, transparent 74%)`;
 
   const handleMove = (event: PointerEvent<HTMLDivElement>) => {
     if (reduce || event.pointerType === "touch") return;
@@ -75,7 +75,6 @@ const TiltCard3D = ({
             : {
                 rotateX,
                 rotateY,
-                transformStyle: "preserve-3d",
               }
         }
         className={cn(
@@ -88,7 +87,7 @@ const TiltCard3D = ({
           <motion.div
             aria-hidden="true"
             style={{ background: glareBg, opacity: glareOpacity }}
-            className="pointer-events-none absolute inset-0 rounded-[var(--radius-card)]"
+            className="pointer-events-none absolute inset-0 z-10 rounded-[var(--radius-card)]"
           />
         )}
       </motion.div>

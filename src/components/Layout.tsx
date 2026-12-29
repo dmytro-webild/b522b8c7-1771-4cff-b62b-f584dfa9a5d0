@@ -7,7 +7,7 @@ const VANTA_MONOGRAM = ["M18 22 L50 82 L82 22", "M32 22 L50 56 L68 22"];
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-deep text-foreground" data-button="silver" data-card="filled" data-pattern="none">
+    <div className="relative isolate min-h-svh flex flex-col bg-deep text-foreground" data-button="silver" data-card="glass" data-pattern="none">
       <SiteBackground />
       <header data-webild-section="Header">
         <NavbarMonogramSilver
@@ -67,7 +67,7 @@ export default function Layout() {
           ]}
         />
       </header>
-      <main className="flex-grow" data-button="silver" data-card="filled" data-pattern="none">
+      <main className="flex-grow" data-button="silver" data-card="glass" data-pattern="none">
         <Outlet />
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">

@@ -210,7 +210,7 @@ const VantaFeatures = () => {
           ))}
         </div>
 
-        {/* 9 Feature Grid framed in charcoal & hairline metallic silver */}
+        {/* 9 Feature Grid in Liquid Glass */}
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {CORE_FEATURES.map((feature, idx) => {
             const Icon = feature.icon;
@@ -218,15 +218,15 @@ const VantaFeatures = () => {
               <motion.article
                 key={feature.id}
                 {...fadeUp(0.04 + (idx % 3) * 0.05)}
-                className="group flex flex-col gap-4 rounded-[var(--radius-card)] border border-border bg-card/80 p-[clamp(1.25rem,2vw,1.65rem)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-card"
+                className="liquid-glass liquid-glass-hover group flex flex-col gap-4 overflow-hidden p-[clamp(1.25rem,2vw,1.65rem)] hover:-translate-y-0.5"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-image)] border border-primary/20 bg-secondary text-primary transition-colors duration-300 group-hover:border-accent/45 group-hover:bg-accent/15 group-hover:text-accent">
+                  <div className="liquid-glass-subtle flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-image)] text-primary transition-colors duration-300 group-hover:text-[#e8d5a8]">
                     <Icon aria-hidden="true" className="size-4" />
                   </div>
                   <span
                     aria-hidden="true"
-                    className="size-1.5 rounded-full bg-border transition-colors duration-300 group-hover:bg-accent"
+                    className="size-1.5 rounded-full bg-white/25 transition-colors duration-300 group-hover:bg-[#e8d5a8] group-hover:shadow-[0_0_10px_rgba(218,192,134,0.8)]"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">

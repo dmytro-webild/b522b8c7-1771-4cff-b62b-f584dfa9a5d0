@@ -248,15 +248,15 @@ export const ObjectionHero = () => {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3.5 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-foreground/80 transition-all duration-300 hover:border-accent/60 hover:bg-accent/10 hover:text-accent"
+              className="liquid-glass-pill liquid-glass-pill-hover inline-flex items-center gap-2 px-3.5 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-foreground/85 transition-all duration-300 hover:text-[#e8d5a8]"
             >
-              <span className="text-accent">{item.number}</span>
+              <span className="text-[#e8d5a8]">{item.number}</span>
               <span>{item.category}</span>
             </a>
           ))}
           <a
             href="#data-limits"
-            className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-3.5 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-violet-200 transition-all duration-300 hover:border-violet-300/60 hover:bg-violet-500/20"
+            className="liquid-glass-pill liquid-glass-pill-violet inline-flex items-center gap-2 px-3.5 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-violet-200 transition-all duration-300"
           >
             <FileText aria-hidden="true" className="size-3.5" />
             <span>Data Limits</span>
@@ -423,32 +423,16 @@ Honest answer: ${item.answer}`;
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.16 }}
                 transition={{ duration: 0.75, ease: EXPO_OUT, delay: Math.min(idx * 0.05, 0.18) }}
-                className={cn(
-                  "scroll-mt-[clamp(6rem,11vh,8rem)] rounded-[var(--radius-card)] p-px shadow-[0_1.75rem_4rem_-1.75rem_rgba(0,0,0,0.9)]",
-                  isViolet
-                    ? "bg-gradient-to-br from-violet-300/35 via-white/8 to-purple-600/20"
-                    : "bg-gradient-to-br from-accent/35 via-white/8 to-violet-400/18",
-                )}
+                className="liquid-glass liquid-glass-hover scroll-mt-[clamp(6rem,11vh,8rem)] overflow-hidden p-[clamp(1.35rem,3vw,2.35rem)]"
               >
-                <div className="relative flex flex-col gap-[clamp(1.25rem,2.4vw,1.75rem)] overflow-hidden rounded-[calc(var(--radius-card)-1px)] bg-[#0b0a0d]/95 p-[clamp(1.35rem,3vw,2.35rem)]">
-                  {/* Top hairline glow */}
-                  <div
-                    aria-hidden="true"
-                    className={cn(
-                      "pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent to-transparent",
-                      isViolet ? "via-violet-300/65" : "via-accent/65",
-                    )}
-                  />
-
+                <div className="flex flex-col gap-[clamp(1.25rem,2.4vw,1.75rem)]">
                   {/* Card Header Row */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/80 pb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
                     <div className="flex items-center gap-3.5">
                       <div
                         className={cn(
-                          "flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-image)] border shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]",
-                          isViolet
-                            ? "border-violet-300/30 bg-violet-500/15 text-violet-200"
-                            : "border-accent/35 bg-accent/12 text-accent",
+                          "liquid-glass-subtle flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-image)]",
+                          isViolet ? "text-violet-200" : "text-[#e8d5a8]",
                         )}
                       >
                         <Icon aria-hidden="true" className="size-4" />
@@ -460,7 +444,7 @@ Honest answer: ${item.answer}`;
                         <p
                           className={cn(
                             "font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[0.16em]",
-                            isViolet ? "text-violet-300" : "text-accent",
+                            isViolet ? "text-violet-300" : "text-[#e8d5a8]",
                           )}
                         >
                           {item.category}
@@ -473,10 +457,10 @@ Honest answer: ${item.answer}`;
                       onClick={() => handleCopy(item)}
                       aria-label={isCopied ? `Copied objection ${item.number}` : `Copy objection ${item.number} and honest answer`}
                       className={cn(
-                        "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] transition-all duration-300",
+                        "liquid-glass-pill inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] transition-all duration-300",
                         isCopied
-                          ? "border-accent/60 bg-accent/15 text-accent"
-                          : "border-border bg-black/45 text-muted-foreground hover:border-foreground/40 hover:text-foreground",
+                          ? "liquid-glass-pill-copied text-[#e8d5a8]"
+                          : "liquid-glass-pill-hover text-muted-foreground hover:text-foreground",
                       )}
                     >
                       {isCopied ? (
@@ -500,9 +484,9 @@ Honest answer: ${item.answer}`;
 
                   {/* Optional Owner Field Warning (Objection 4) */}
                   {item.warning && (
-                    <div className="flex items-start gap-3 rounded-[var(--radius-image)] border border-accent/30 bg-accent/[0.08] px-4 py-3.5">
-                      <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
-                      <p className="text-[length:var(--text-small)] font-normal leading-[1.6] text-foreground/90">
+                    <div className="liquid-glass-subtle flex items-start gap-3 rounded-[var(--radius-image)] px-4 py-3.5">
+                      <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#e8d5a8]" />
+                      <p className="text-[length:var(--text-small)] font-normal leading-[1.6] text-foreground/92">
                         {item.warning}
                       </p>
                     </div>
@@ -511,31 +495,31 @@ Honest answer: ${item.answer}`;
                   {/* Honest Answer Block */}
                   <div
                     className={cn(
-                      "rounded-r-[var(--radius-image)] border-l-2 bg-gradient-to-r to-transparent py-[clamp(0.95rem,1.8vw,1.3rem)] pl-[clamp(1rem,2vw,1.5rem)] pr-[clamp(0.9rem,1.8vw,1.25rem)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]",
+                      "rounded-r-[var(--radius-image)] border-l-2 bg-gradient-to-r to-transparent py-[clamp(0.95rem,1.8vw,1.3rem)] pl-[clamp(1rem,2vw,1.5rem)] pr-[clamp(0.9rem,1.8vw,1.25rem)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]",
                       isViolet
                         ? "border-violet-400/85 from-violet-500/[0.11] via-purple-600/[0.04]"
-                        : "border-accent/85 from-accent/[0.10] via-accent/[0.03]",
+                        : "border-[#dac086]/80 from-[#dac086]/[0.09] via-accent/[0.03]",
                     )}
                   >
                     <p
                       className={cn(
                         "mb-2 font-mono text-[0.625rem] font-semibold uppercase tracking-[0.22em]",
-                        isViolet ? "text-violet-300" : "text-accent",
+                        isViolet ? "text-violet-300" : "text-[#e8d5a8]",
                       )}
                     >
                       Honest Answer
                     </p>
-                    <p className="text-[length:var(--text-body)] font-light leading-[1.72] text-foreground/86">
+                    <p className="text-[length:var(--text-body)] font-light leading-[1.72] text-foreground/88">
                       {item.answer}
                     </p>
                   </div>
 
                   {/* Bottom Line Takeaway */}
-                  <div className="flex flex-col gap-1 border-t border-border/70 pt-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <div className="flex flex-col gap-1 border-t border-white/10 pt-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                     <p className="shrink-0 font-mono text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                       {item.takeawayLabel}
                     </p>
-                    <p className="text-[length:var(--text-small)] font-medium text-foreground/90 sm:text-right">
+                    <p className="text-[length:var(--text-small)] font-medium text-foreground/92 sm:text-right">
                       {item.takeaway}
                     </p>
                   </div>
@@ -571,61 +555,55 @@ export const ObjectionDataLimits = () => {
       </div>
 
       <div className="relative mx-auto flex w-[var(--container)] flex-col gap-[clamp(2.5rem,4.5vw,3.75rem)]">
-        <div className="rounded-[var(--radius-card)] bg-gradient-to-br from-accent/35 via-white/10 to-violet-400/30 p-px shadow-[0_2rem_5rem_-1.5rem_rgba(0,0,0,0.95)]">
-          <div className="relative overflow-hidden rounded-[calc(var(--radius-card)-1px)] bg-[#09080c]/95 p-[clamp(1.75rem,4vw,3.25rem)]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent"
-            />
-            <div className="grid grid-cols-1 items-start gap-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-              <div className="flex flex-col gap-4">
-                <motion.div {...fadeUp(0)} className="flex items-center gap-3">
-                  <div className="size-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(155,130,243,0.95)]" />
-                  <div className="h-px w-8 bg-gradient-to-r from-accent/80 to-transparent" />
-                  <p className="font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[0.22em] text-accent">
-                    Limits of the Data
-                  </p>
-                </motion.div>
-
-                <JetexTitle
-                  heavy="What I Could"
-                  serif="Not Verify"
-                  className="text-[length:clamp(2.4rem,1.6rem+3.1vw,4.25rem)]"
-                />
-              </div>
-
-              <motion.div
-                {...fadeUp(0.14)}
-                className="flex flex-col gap-5 rounded-r-[var(--radius-card)] border-l-2 border-accent/85 bg-gradient-to-r from-accent/[0.09] via-violet-500/[0.04] to-transparent py-[clamp(1.1rem,2vw,1.6rem)] pl-[clamp(1.2rem,2.4vw,1.85rem)] pr-[clamp(1rem,2vw,1.5rem)]"
-              >
-                <p className="text-[length:var(--text-body-lg)] font-light leading-[1.68] text-foreground/92">
-                  There is no trustworthy public number for how often callers hang up on an AI receptionist, or how many missed calls become lost jobs.
-                </p>
-                <p className="text-[length:var(--text-body)] font-light leading-[1.7] text-foreground/78">
-                  Everything above is owner testimony, not measurement. If you want real numbers, the only honest source is their own phone records.
+        <div className="liquid-glass-strong overflow-hidden p-[clamp(1.75rem,4vw,3.25rem)]">
+          <div className="grid grid-cols-1 items-start gap-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+            <div className="flex flex-col gap-4">
+              <motion.div {...fadeUp(0)} className="flex items-center gap-3">
+                <div className="size-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(155,130,243,0.95)]" />
+                <div className="h-px w-8 bg-gradient-to-r from-accent/80 to-transparent" />
+                <p className="font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[0.22em] text-accent">
+                  Limits of the Data
                 </p>
               </motion.div>
+
+              <JetexTitle
+                heavy="What I Could"
+                serif="Not Verify"
+                className="text-[length:clamp(2.4rem,1.6rem+3.1vw,4.25rem)]"
+              />
             </div>
 
-            <div className="mt-[clamp(2rem,3.5vw,3rem)] grid grid-cols-1 gap-4 border-t border-border/80 pt-[clamp(1.5rem,3vw,2.25rem)] md:grid-cols-3">
-              {HONESTY_PILLARS.map((pillar, idx) => (
-                <motion.div
-                  key={pillar.id}
-                  {...fadeUp(0.08 + idx * 0.08)}
-                  className="flex flex-col gap-2.5 rounded-[var(--radius-image)] border border-border/80 bg-black/45 p-5"
-                >
-                  <p className="font-mono text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-violet-300">
-                    {pillar.index} · Standard
-                  </p>
-                  <h3 className="font-sans text-[length:clamp(1.05rem,0.95rem+0.4vw,1.25rem)] font-[800] uppercase leading-[1.15] tracking-[-0.01em] text-foreground [font-stretch:82%]">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-[length:var(--text-small)] font-light leading-[1.6] text-muted-foreground">
-                    {pillar.description}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
+            <motion.div
+              {...fadeUp(0.14)}
+              className="flex flex-col gap-5 rounded-r-[var(--radius-card)] border-l-2 border-[#dac086]/80 bg-gradient-to-r from-[#dac086]/[0.08] via-violet-500/[0.04] to-transparent py-[clamp(1.1rem,2vw,1.6rem)] pl-[clamp(1.2rem,2.4vw,1.85rem)] pr-[clamp(1rem,2vw,1.5rem)]"
+            >
+              <p className="text-[length:var(--text-body-lg)] font-light leading-[1.68] text-foreground/92">
+                There is no trustworthy public number for how often callers hang up on an AI receptionist, or how many missed calls become lost jobs.
+              </p>
+              <p className="text-[length:var(--text-body)] font-light leading-[1.7] text-foreground/78">
+                Everything above is owner testimony, not measurement. If you want real numbers, the only honest source is their own phone records.
+              </p>
+            </motion.div>
+          </div>
+
+          <div className="mt-[clamp(2rem,3.5vw,3rem)] grid grid-cols-1 gap-4 border-t border-white/10 pt-[clamp(1.5rem,3vw,2.25rem)] md:grid-cols-3">
+            {HONESTY_PILLARS.map((pillar, idx) => (
+              <motion.div
+                key={pillar.id}
+                {...fadeUp(0.08 + idx * 0.08)}
+                className="liquid-glass-subtle flex flex-col gap-2.5 rounded-[var(--radius-image)] p-5"
+              >
+                <p className="font-mono text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-[#e8d5a8]">
+                  {pillar.index} · Standard
+                </p>
+                <h3 className="font-sans text-[length:clamp(1.05rem,0.95rem+0.4vw,1.25rem)] font-[800] uppercase leading-[1.15] tracking-[-0.01em] text-foreground [font-stretch:82%]">
+                  {pillar.title}
+                </h3>
+                <p className="text-[length:var(--text-small)] font-light leading-[1.6] text-muted-foreground">
+                  {pillar.description}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

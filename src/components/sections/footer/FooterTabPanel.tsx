@@ -318,8 +318,8 @@ const FooterTabPanel = ({
     );
 
   return (
-    <footer aria-label={ariaLabel ?? "Footer"} className={cn("relative bg-secondary/50 px-[0.8125rem] pb-[0.8125rem] pt-[clamp(1rem,3vw,2.5rem)] text-secondary-foreground backdrop-blur-[2px]", className)}>
-      <div className="relative isolate overflow-hidden rounded-[var(--radius-card)] bg-deep/90 text-foreground border border-border/50">
+    <footer aria-label={ariaLabel ?? "Footer"} className={cn("relative bg-transparent px-[0.8125rem] pb-[0.8125rem] pt-[clamp(1rem,3vw,2.5rem)] text-secondary-foreground", className)}>
+      <div className="liquid-glass-strong relative isolate overflow-hidden rounded-[var(--radius-card)] text-foreground">
         <div aria-hidden="true" className="kit-pattern !absolute">
           <ContourLinesBackground className="text-foreground/10" />
         </div>

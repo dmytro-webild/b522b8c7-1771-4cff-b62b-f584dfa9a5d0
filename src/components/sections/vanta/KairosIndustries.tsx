@@ -237,61 +237,59 @@ const KairosIndustries = ({ onSelectIndustry }: KairosIndustriesProps) => {
                 <TiltCard3D
                   maxTilt={4}
                   className="h-full"
-                  glareColor="rgba(155, 130, 243, 0.14)"
+                  glareColor="rgba(218, 192, 134, 0.16)"
                 >
-                  <article className="group relative flex h-full flex-col rounded-[var(--radius-card)] bg-gradient-to-br from-primary/24 via-border to-accent/24 p-px shadow-[0_1.75rem_4rem_-1.5rem_rgba(0,0,0,0.9)]">
-                    <div className="flex h-full flex-col gap-5 rounded-[calc(var(--radius-card)-1px)] bg-card/95 p-[clamp(1.4rem,2.3vw,1.95rem)]">
-                      {/* Top Icon & Code */}
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex size-11 items-center justify-center rounded-[var(--radius-image)] border border-primary/25 bg-secondary text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors duration-300 group-hover:border-accent/45 group-hover:text-accent">
-                          <Icon aria-hidden="true" className="size-5" />
-                        </div>
-                        <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.22em] text-muted-foreground">
-                          {industry.code}
-                        </p>
+                  <article className="liquid-glass liquid-glass-hover group flex h-full flex-col gap-5 overflow-hidden p-[clamp(1.4rem,2.3vw,1.95rem)]">
+                    {/* Top Icon & Code */}
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="liquid-glass-subtle flex size-11 items-center justify-center rounded-[var(--radius-image)] text-primary transition-colors duration-300 group-hover:text-[#e8d5a8]">
+                        <Icon aria-hidden="true" className="size-5" />
                       </div>
+                      <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.22em] text-muted-foreground">
+                        {industry.code}
+                      </p>
+                    </div>
 
-                      {/* Title & Tailored Description */}
-                      <div className="flex flex-col gap-2.5">
-                        <h3 className="font-sans text-[length:clamp(1.2rem,1.05rem+0.55vw,1.45rem)] font-[800] uppercase leading-[1.08] tracking-[-0.015em] text-foreground [font-stretch:84%]">
-                          {industry.title}
-                        </h3>
-                        <p className="text-[length:var(--text-small)] font-light leading-[1.64] text-muted-foreground">
-                          {industry.description}
-                        </p>
-                      </div>
+                    {/* Title & Tailored Description */}
+                    <div className="flex flex-col gap-2.5">
+                      <h3 className="font-sans text-[length:clamp(1.2rem,1.05rem+0.55vw,1.45rem)] font-[800] uppercase leading-[1.08] tracking-[-0.015em] text-foreground [font-stretch:84%]">
+                        {industry.title}
+                      </h3>
+                      <p className="text-[length:var(--text-small)] font-light leading-[1.64] text-muted-foreground">
+                        {industry.description}
+                      </p>
+                    </div>
 
-                      {/* Automation Solutions List */}
-                      <ul className="flex flex-col gap-2.5 border-t border-border/80 pt-4">
-                        {industry.services.map((service) => (
-                          <li key={service} className="flex items-start gap-2.5">
-                            <span
-                              aria-hidden="true"
-                              className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-accent/12 text-accent"
-                            >
-                              <Check className="size-2.5" />
-                            </span>
-                            <span className="text-[length:var(--text-small)] font-normal leading-[1.48] text-foreground/90">
-                              {service}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* Per-Industry Tailored Consultation CTA */}
-                      <div className="mt-auto pt-3">
-                        <a
-                          href="#book-demo"
-                          onClick={() => handleSelect(industry.title)}
-                          className="inline-flex w-full items-center justify-between gap-2 rounded-[var(--radius-image)] border border-border bg-deep/80 px-4 py-2.5 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-foreground/92 transition-colors duration-300 hover:border-accent/55 hover:bg-accent/12 hover:text-foreground"
-                        >
-                          <span>{industry.ctaLabel}</span>
-                          <ArrowRight
+                    {/* Automation Solutions List */}
+                    <ul className="flex flex-col gap-2.5 border-t border-white/10 pt-4">
+                      {industry.services.map((service) => (
+                        <li key={service} className="flex items-start gap-2.5">
+                          <span
                             aria-hidden="true"
-                            className="size-3.5 shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-0.5"
-                          />
-                        </a>
-                      </div>
+                            className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-[#dac086]/45 bg-[#dac086]/12 text-[#e8d5a8]"
+                          >
+                            <Check className="size-2.5" />
+                          </span>
+                          <span className="text-[length:var(--text-small)] font-normal leading-[1.48] text-foreground/92">
+                            {service}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* Per-Industry Tailored Consultation CTA */}
+                    <div className="mt-auto pt-3">
+                      <a
+                        href="#book-demo"
+                        onClick={() => handleSelect(industry.title)}
+                        className="liquid-glass-subtle liquid-glass-subtle-hover inline-flex w-full items-center justify-between gap-2 rounded-[var(--radius-image)] px-4 py-2.5 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-foreground/92 transition-all duration-300 hover:text-foreground"
+                      >
+                        <span>{industry.ctaLabel}</span>
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="size-3.5 shrink-0 text-[#e8d5a8] transition-transform duration-300 group-hover:translate-x-0.5"
+                        />
+                      </a>
                     </div>
                   </article>
                 </TiltCard3D>
@@ -303,44 +301,42 @@ const KairosIndustries = ({ onSelectIndustry }: KairosIndustriesProps) => {
         {/* Core Message & Customized Consultation Band */}
         <motion.div
           {...fadeUp(0.14)}
-          className="overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-primary/30 via-border to-accent/35 p-px shadow-[0_2rem_5rem_-1.5rem_rgba(0,0,0,0.92)]"
+          className="liquid-glass-strong flex flex-col gap-8 overflow-hidden p-[clamp(1.65rem,3.6vw,3rem)] lg:flex-row lg:items-center lg:justify-between"
         >
-          <div className="flex flex-col gap-8 rounded-[calc(var(--radius-card)-1px)] bg-deep/95 p-[clamp(1.65rem,3.6vw,3rem)] lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex max-w-[66ch] flex-col gap-4">
-              <div className="flex items-center gap-2.5">
-                <Quote aria-hidden="true" className="size-4 text-accent" />
-                <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.2em] text-accent">
-                  Our Core Message
-                </p>
-              </div>
-              <blockquote className="font-serif text-[length:clamp(1.45rem,1.1rem+1.35vw,2.15rem)] font-normal italic leading-[1.3] tracking-[-0.01em] text-foreground">
-                &ldquo;Every business has repetitive work, missed opportunities,
-                and processes that consume valuable time. Kairos Systems builds
-                intelligent automation that helps businesses operate more
-                efficiently, respond faster, and scale smarter.&rdquo;
-              </blockquote>
-              <p className="text-[length:var(--text-small)] font-light leading-[1.6] text-muted-foreground">
-                Every workflow is scoped to your business — your call volume,
-                your tools, and your team&apos;s operating rules.
+          <div className="flex max-w-[66ch] flex-col gap-4">
+            <div className="flex items-center gap-2.5">
+              <Quote aria-hidden="true" className="size-4 text-[#e8d5a8]" />
+              <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.2em] text-accent">
+                Our Core Message
               </p>
             </div>
+            <blockquote className="font-serif text-[length:clamp(1.45rem,1.1rem+1.35vw,2.15rem)] font-normal italic leading-[1.3] tracking-[-0.01em] text-foreground">
+              &ldquo;Every business has repetitive work, missed opportunities,
+              and processes that consume valuable time. Kairos Systems builds
+              intelligent automation that helps businesses operate more
+              efficiently, respond faster, and scale smarter.&rdquo;
+            </blockquote>
+            <p className="text-[length:var(--text-small)] font-light leading-[1.6] text-muted-foreground">
+              Every workflow is scoped to your business — your call volume,
+              your tools, and your team&apos;s operating rules.
+            </p>
+          </div>
 
-            <div className="flex min-w-0 flex-col items-stretch gap-3 lg:shrink-0 lg:items-end">
-              <a
-                href="#book-demo"
-                onClick={() => handleSelect("")}
-                className="btn-primary min-h-[3.15rem] justify-center px-6 text-[0.875rem] tracking-[0.06em]"
-              >
-                <span className="btn-label">Request Consultation</span>
-                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-              </a>
-              <a
-                href="mailto:kairossystems.inquiries@gmail.com"
-                className="btn-link min-w-0 max-w-full justify-center break-all text-center font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.14em] text-primary hover:text-accent lg:justify-end lg:text-right"
-              >
-                <span className="min-w-0 break-all">kairossystems.inquiries@gmail.com</span>
-              </a>
-            </div>
+          <div className="flex min-w-0 flex-col items-stretch gap-3 lg:shrink-0 lg:items-end">
+            <a
+              href="#book-demo"
+              onClick={() => handleSelect("")}
+              className="btn-primary min-h-[3.15rem] justify-center px-6 text-[0.875rem] tracking-[0.06em]"
+            >
+              <span className="btn-label">Request Consultation</span>
+              <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+            </a>
+            <a
+              href="mailto:kairossystems.inquiries@gmail.com"
+              className="btn-link min-w-0 max-w-full justify-center break-all text-center font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.14em] text-primary hover:text-accent lg:justify-end lg:text-right"
+            >
+              <span className="min-w-0 break-all">kairossystems.inquiries@gmail.com</span>
+            </a>
           </div>
         </motion.div>
       </div>

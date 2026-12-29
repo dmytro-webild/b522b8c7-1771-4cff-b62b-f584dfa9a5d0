@@ -454,7 +454,7 @@ const VantaInteractiveDemo = () => {
 
           <motion.div
             {...fadeUp(0.14)}
-            className="inline-flex w-fit rounded-full border border-border bg-card p-1"
+            className="liquid-glass-pill inline-flex w-fit p-1"
             role="tablist"
             aria-label="Demo mode switcher"
           >
@@ -492,13 +492,13 @@ const VantaInteractiveDemo = () => {
         {/* Interactive Console Shell */}
         <motion.div
           {...fadeUp(0.12)}
-          className="overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-primary/30 via-border to-accent/35 p-px shadow-[0_2rem_5rem_-1.5rem_rgba(0,0,0,0.95)]"
+          className="liquid-glass-strong overflow-hidden"
         >
-          <div className="grid grid-cols-1 divide-y divide-border/80 rounded-[calc(var(--radius-card)-1px)] bg-[#09090d] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:divide-x lg:divide-y-0">
+          <div className="grid grid-cols-1 divide-y divide-white/10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:divide-x lg:divide-y-0">
             {/* Left — Live Voice Call Transcript & Prompt Tester */}
             <div className="flex min-w-0 flex-col p-[clamp(1.25rem,2.5vw,2rem)]">
               {/* Top Controls Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/80 pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div className="flex items-center gap-2.5">
                   <div className="relative flex size-2.5 items-center justify-center">
                     <div className="absolute size-2.5 animate-ping rounded-full bg-accent/55 motion-reduce:hidden" />
@@ -509,7 +509,7 @@ const VantaInteractiveDemo = () => {
                   </p>
                 </div>
 
-                <p className="rounded-full border border-border bg-secondary/70 px-2.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-muted-foreground">
+                <p className="liquid-glass-pill px-2.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-muted-foreground">
                   Sample Simulation
                 </p>
               </div>
@@ -524,10 +524,10 @@ const VantaInteractiveDemo = () => {
                         type="button"
                         onClick={() => selectScenario(idx)}
                         className={cn(
-                          "cursor-pointer rounded-full border px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.12em] transition-colors",
+                          "liquid-glass-pill cursor-pointer px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.12em] transition-colors",
                           idx === scenarioIdx
-                            ? "border-accent/60 bg-accent/15 text-foreground"
-                            : "border-border bg-card/60 text-muted-foreground hover:border-primary/40 hover:text-foreground",
+                            ? "liquid-glass-pill-active text-foreground"
+                            : "liquid-glass-pill-hover text-muted-foreground hover:text-foreground",
                         )}
                       >
                         {sc.label}
@@ -539,9 +539,9 @@ const VantaInteractiveDemo = () => {
                     <button
                       type="button"
                       onClick={handlePlayToggle}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 px-3 py-1.5 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-foreground transition-colors hover:bg-primary/20"
+                      className="liquid-glass-pill liquid-glass-pill-hover inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-foreground transition-colors"
                     >
-                      <Play aria-hidden="true" className="size-3 text-accent" />
+                      <Play aria-hidden="true" className="size-3 text-[#e8d5a8]" />
                       <span>
                         {playing
                           ? "Pause"
@@ -554,7 +554,7 @@ const VantaInteractiveDemo = () => {
                       type="button"
                       onClick={handleResetScenario}
                       aria-label="Reset scenario"
-                      className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-card/70 text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                      className="liquid-glass-pill liquid-glass-pill-hover inline-flex size-8 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
                     >
                       <RotateCcw aria-hidden="true" className="size-3.5" />
                     </button>
@@ -563,8 +563,8 @@ const VantaInteractiveDemo = () => {
               )}
 
               {/* Voice Waveform Strip */}
-              <div className="mt-4 flex items-center gap-4 rounded-[var(--radius-image)] border border-border/80 bg-deep/75 px-4 py-3">
-                <PhoneCall aria-hidden="true" className="size-4 shrink-0 text-accent" />
+              <div className="liquid-glass-subtle mt-4 flex items-center gap-4 rounded-[var(--radius-image)] px-4 py-3">
+                <PhoneCall aria-hidden="true" className="size-4 shrink-0 text-[#e8d5a8]" />
                 <div aria-hidden="true" className="flex h-7 flex-1 items-center justify-between gap-1">
                   {WAVE_BARS.map((h, i) => (
                     <motion.div
@@ -587,7 +587,7 @@ const VantaInteractiveDemo = () => {
                         "w-1 flex-1 rounded-full",
                         i % 3 === 0
                           ? "bg-gradient-to-t from-accent/60 via-accent to-foreground"
-                          : "bg-gradient-to-t from-primary/30 via-primary/70 to-foreground/90",
+                          : "bg-gradient-to-t from-[#dac086]/45 via-primary/70 to-foreground/90",
                       )}
                     />
                   ))}
@@ -612,17 +612,17 @@ const VantaInteractiveDemo = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.35, ease: EXPO_OUT }}
                         className={cn(
-                          "rounded-[var(--radius-image)] border px-4 py-3",
+                          "rounded-[var(--radius-image)] px-4 py-3",
                           isAi
-                            ? "border-accent/25 bg-accent/[0.08] text-foreground"
-                            : "border-border bg-card/85 text-foreground/90",
+                            ? "liquid-glass-subtle liquid-glass-subtle-accent text-foreground"
+                            : "liquid-glass-subtle text-foreground/92",
                         )}
                       >
                         <div className="mb-1 flex items-center justify-between gap-2">
                           <p
                             className={cn(
                               "font-mono text-[0.625rem] font-semibold uppercase tracking-[0.18em]",
-                              isAi ? "text-accent" : "text-primary/80",
+                              isAi ? "text-accent" : "text-[#e8d5a8]",
                             )}
                           >
                             {msg.speaker}
@@ -642,14 +642,14 @@ const VantaInteractiveDemo = () => {
 
               {/* Custom Prompt Input */}
               {mode === "try" && (
-                <div className="mt-4 flex flex-col gap-3 border-t border-border/80 pt-4">
+                <div className="mt-4 flex flex-col gap-3 border-t border-white/10 pt-4">
                   <div className="flex flex-wrap gap-2">
                     {QUICK_PROMPTS.map((prompt) => (
                       <button
                         key={prompt}
                         type="button"
                         onClick={() => submitPrompt(prompt)}
-                        className="cursor-pointer rounded-full border border-border bg-card/70 px-3 py-1.5 text-left text-[0.75rem] text-muted-foreground transition-colors hover:border-accent/45 hover:text-foreground"
+                        className="liquid-glass-pill liquid-glass-pill-hover cursor-pointer px-3 py-1.5 text-left text-[0.75rem] text-muted-foreground transition-colors hover:text-foreground"
                       >
                         {prompt}
                       </button>
@@ -663,7 +663,7 @@ const VantaInteractiveDemo = () => {
                       onChange={(e) => setCustomInput(e.target.value)}
                       placeholder="Type a moving customer question..."
                       aria-label="Test a moving customer question"
-                      className="min-h-[2.85rem] flex-1 rounded-[var(--radius-button)] border border-border bg-deep px-4 text-[length:var(--text-small)] text-foreground outline-none placeholder:text-muted-foreground/70 focus:border-accent/60"
+                      className="min-h-[2.85rem] flex-1 rounded-[var(--radius-button)] border border-white/15 bg-white/[0.04] px-4 text-[length:var(--text-small)] text-foreground outline-none backdrop-blur-md placeholder:text-muted-foreground/70 focus:border-[#dac086]/65"
                     />
                     <button
                       type="submit"
@@ -678,16 +678,16 @@ const VantaInteractiveDemo = () => {
             </div>
 
             {/* Right — Live Structured Lead Output Card */}
-            <div className="flex flex-col justify-between gap-6 bg-card/45 p-[clamp(1.25rem,2.5vw,2rem)]">
+            <div className="flex flex-col justify-between gap-6 bg-white/[0.025] p-[clamp(1.25rem,2.5vw,2rem)]">
               <div className="flex flex-col gap-5">
-                <div className="flex items-center justify-between gap-2 border-b border-border/80 pb-4">
+                <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-4">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 aria-hidden="true" className="size-4 text-accent" />
+                    <CheckCircle2 aria-hidden="true" className="size-4 text-[#e8d5a8]" />
                     <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.18em] text-foreground">
                       Live Lead Capture
                     </p>
                   </div>
-                  <p className="rounded-full border border-accent/35 bg-accent/12 px-2.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-accent">
+                  <p className="liquid-glass-pill px-2.5 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-[#e8d5a8]">
                     {displayedLead.status}
                   </p>
                 </div>
@@ -702,7 +702,7 @@ const VantaInteractiveDemo = () => {
                   ].map((item) => (
                     <div
                       key={item.k}
-                      className="rounded-[var(--radius-image)] border border-border/80 bg-deep/75 px-3.5 py-2.5"
+                      className="liquid-glass-subtle rounded-[var(--radius-image)] px-3.5 py-2.5"
                     >
                       <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-muted-foreground">
                         {item.label}
@@ -714,14 +714,14 @@ const VantaInteractiveDemo = () => {
                   ))}
                 </div>
 
-                <div className="rounded-[var(--radius-image)] border border-primary/20 bg-secondary/75 px-3.5 py-3">
+                <div className="liquid-glass-subtle rounded-[var(--radius-image)] px-3.5 py-3">
                   <div className="flex items-center gap-2">
                     {displayedLead.status.includes("Handoff") ? (
-                      <UserCheck aria-hidden="true" className="size-3.5 text-accent" />
+                      <UserCheck aria-hidden="true" className="size-3.5 text-[#e8d5a8]" />
                     ) : (
-                      <CalendarCheck aria-hidden="true" className="size-3.5 text-accent" />
+                      <CalendarCheck aria-hidden="true" className="size-3.5 text-[#e8d5a8]" />
                     )}
-                    <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-accent">
+                    <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-[#e8d5a8]">
                       Next Automated Action
                     </p>
                   </div>

@@ -133,43 +133,41 @@ const VantaSolution = () => {
           </motion.p>
         </div>
 
-        {/* Three Sleek 3D Tilt Pillars */}
+        {/* Three Sleek 3D Tilt Liquid Glass Pillars */}
         <div className="grid grid-cols-1 gap-[var(--gap)] lg:grid-cols-3">
           {SOLUTION_PILLARS.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
               <motion.div key={pillar.id} {...fadeUp(0.08 + idx * 0.08)} className="h-full">
-                <TiltCard3D maxTilt={5} className="h-full" glareColor="rgba(155, 130, 243, 0.16)">
-                  <div className="relative h-full rounded-[var(--radius-card)] bg-gradient-to-br from-primary/28 via-border to-accent/25 p-px shadow-[0_1.75rem_4rem_-1.5rem_rgba(0,0,0,0.92)]">
-                    <div className="relative flex h-full flex-col gap-6 rounded-[calc(var(--radius-card)-1px)] bg-card/95 p-[clamp(1.5rem,2.6vw,2.2rem)]">
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex size-11 items-center justify-center rounded-[var(--radius-image)] border border-primary/25 bg-secondary text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                          <Icon aria-hidden="true" className="size-5" />
-                        </div>
-                        <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.22em] text-muted-foreground">
-                          {pillar.code}
-                        </p>
+                <TiltCard3D maxTilt={5} className="h-full" glareColor="rgba(218, 192, 134, 0.16)">
+                  <div className="liquid-glass liquid-glass-hover group flex h-full flex-col gap-6 overflow-hidden p-[clamp(1.5rem,2.6vw,2.2rem)]">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="liquid-glass-subtle flex size-11 items-center justify-center rounded-[var(--radius-image)] text-primary transition-colors duration-300 group-hover:text-[#e8d5a8]">
+                        <Icon aria-hidden="true" className="size-5" />
                       </div>
+                      <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.22em] text-muted-foreground">
+                        {pillar.code}
+                      </p>
+                    </div>
 
-                      <div className="flex flex-col gap-3">
-                        <h3 className="font-sans text-[length:clamp(1.35rem,1.1rem+0.9vw,1.8rem)] font-[800] uppercase leading-[1.06] tracking-[-0.015em] text-foreground [font-stretch:84%]">
-                          {pillar.title}
-                        </h3>
-                        <p className="text-[length:var(--text-body)] font-light leading-[1.68] text-muted-foreground">
-                          {pillar.description}
-                        </p>
-                      </div>
+                    <div className="flex flex-col gap-3">
+                      <h3 className="font-sans text-[length:clamp(1.35rem,1.1rem+0.9vw,1.8rem)] font-[800] uppercase leading-[1.06] tracking-[-0.015em] text-foreground [font-stretch:84%]">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-[length:var(--text-body)] font-light leading-[1.68] text-muted-foreground">
+                        {pillar.description}
+                      </p>
+                    </div>
 
-                      <div className="mt-auto flex flex-wrap gap-2 border-t border-border/80 pt-4">
-                        {pillar.points.map((point) => (
-                          <p
-                            key={point}
-                            className="rounded-full border border-border bg-deep/70 px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-primary/90"
-                          >
-                            {point}
-                          </p>
-                        ))}
-                      </div>
+                    <div className="mt-auto flex flex-wrap gap-2 border-t border-white/10 pt-4">
+                      {pillar.points.map((point) => (
+                        <p
+                          key={point}
+                          className="liquid-glass-pill px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-primary/95"
+                        >
+                          {point}
+                        </p>
+                      ))}
                     </div>
                   </div>
                 </TiltCard3D>
@@ -181,10 +179,10 @@ const VantaSolution = () => {
         {/* Transparent Boundary & Human Handoff Statement */}
         <motion.div
           {...fadeUp(0.14)}
-          className="flex flex-col justify-between gap-6 rounded-[var(--radius-card)] border border-border bg-secondary/55 px-[clamp(1.35rem,3vw,2.5rem)] py-[clamp(1.4rem,2.6vw,2rem)] lg:flex-row lg:items-center"
+          className="liquid-glass flex flex-col justify-between gap-6 overflow-hidden px-[clamp(1.35rem,3vw,2.5rem)] py-[clamp(1.4rem,2.6vw,2rem)] lg:flex-row lg:items-center"
         >
           <div className="flex items-start gap-4">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-image)] border border-accent/35 bg-accent/12 text-accent">
+            <div className="liquid-glass-subtle flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-image)] text-[#e8d5a8]">
               <ShieldCheck aria-hidden="true" className="size-5" />
             </div>
             <div className="flex max-w-[56ch] flex-col gap-1">

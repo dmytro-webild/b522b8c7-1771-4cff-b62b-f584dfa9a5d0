@@ -133,14 +133,14 @@ const VantaHowItWorks = () => {
               <motion.article
                 key={stage.id}
                 {...fadeUp(0.08 + idx * 0.1)}
-                className="relative flex h-full flex-col gap-5 rounded-[var(--radius-card)] border border-border bg-card/90 p-[clamp(1.5rem,2.6vw,2.1rem)] shadow-[0_1.5rem_3.5rem_-1.5rem_rgba(0,0,0,0.88)]"
+                className="liquid-glass liquid-glass-hover group flex h-full flex-col gap-5 overflow-hidden p-[clamp(1.5rem,2.6vw,2.1rem)]"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <div className="flex size-12 items-center justify-center rounded-full border border-primary/25 bg-deep text-primary shadow-[0_0_24px_-8px_rgba(155,130,243,0.5)]">
+                  <div className="liquid-glass-pill flex size-12 items-center justify-center text-primary transition-colors duration-300 group-hover:text-[#e8d5a8]">
                     <Icon aria-hidden="true" className="size-5" />
                   </div>
                   <div className="flex items-center gap-2">
-                    <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.2em] text-accent">
+                    <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.2em] text-[#e8d5a8]">
                       Step {stage.step}
                     </p>
                     {idx < PIPELINE_STEPS.length - 1 && (
@@ -161,8 +161,8 @@ const VantaHowItWorks = () => {
                   </p>
                 </div>
 
-                <div className="mt-auto border-t border-border/80 pt-3.5">
-                  <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-primary/85">
+                <div className="mt-auto border-t border-white/10 pt-3.5">
+                  <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-primary/90">
                     {stage.meta}
                   </p>
                 </div>
@@ -174,38 +174,36 @@ const VantaHowItWorks = () => {
         {/* Structured Lead Output Preview */}
         <motion.div
           {...fadeUp(0.16)}
-          className="overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-primary/25 via-border to-accent/30 p-px shadow-[0_1.75rem_4rem_-1.5rem_rgba(0,0,0,0.92)]"
+          className="liquid-glass-strong overflow-hidden p-[clamp(1.35rem,2.8vw,2.2rem)]"
         >
-          <div className="rounded-[calc(var(--radius-card)-1px)] bg-[#0b0b0f] p-[clamp(1.35rem,2.8vw,2.2rem)]">
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border/80 pb-4">
-              <div className="flex items-center gap-2.5">
-                <CheckCircle2 aria-hidden="true" className="size-4 text-accent" />
-                <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.18em] text-foreground">
-                  Captured Lead Brief
-                </p>
-              </div>
-              <p className="rounded-full border border-border bg-secondary/70 px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted-foreground">
-                Illustrative Sample Output
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+            <div className="flex items-center gap-2.5">
+              <CheckCircle2 aria-hidden="true" className="size-4 text-[#e8d5a8]" />
+              <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[0.18em] text-foreground">
+                Captured Lead Brief
               </p>
             </div>
+            <p className="liquid-glass-pill px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted-foreground">
+              Illustrative Sample Output
+            </p>
+          </div>
 
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-              {SAMPLE_PAYLOAD_FIELDS.map((field) => (
-                <div
-                  key={field.key}
-                  className={cn(
-                    "rounded-[var(--radius-image)] border border-border/85 bg-card/75 px-4 py-3",
-                  )}
-                >
-                  <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-muted-foreground">
-                    {field.label}
-                  </p>
-                  <p className="mt-1 text-[length:var(--text-small)] font-medium text-foreground">
-                    {field.value}
-                  </p>
-                </div>
-              ))}
-            </div>
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {SAMPLE_PAYLOAD_FIELDS.map((field) => (
+              <div
+                key={field.key}
+                className={cn(
+                  "liquid-glass-subtle rounded-[var(--radius-image)] px-4 py-3",
+                )}
+              >
+                <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-muted-foreground">
+                  {field.label}
+                </p>
+                <p className="mt-1 text-[length:var(--text-small)] font-medium text-foreground">
+                  {field.value}
+                </p>
+              </div>
+            ))}
           </div>
         </motion.div>
       </div>

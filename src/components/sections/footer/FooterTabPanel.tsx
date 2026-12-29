@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Globe, Mail } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import JetexTitle from "@/components/kit/JetexTitle";
@@ -66,6 +66,9 @@ const renderSocialIcon = (label: string, href: string) => {
   }
   if (lower === "email" || /^mailto:/i.test(href)) {
     return <Mail className="size-5" strokeWidth={1.75} />;
+  }
+  if (lower === "website" || /^https?:\/\//i.test(href)) {
+    return <Globe className="size-5" strokeWidth={1.75} />;
   }
   return null;
 };
@@ -197,7 +200,7 @@ const FooterTabPanel = ({
     links.length > 0 && (
       <nav aria-label={title} className={cn("relative z-20 flex flex-col items-center gap-4 text-center", align)}>
         {title && <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">{title}</p>}
-        <ul className="flex flex-wrap items-start justify-center gap-x-5 gap-y-4">
+        <ul className="flex flex-wrap items-start justify-center gap-x-6 gap-y-5">
           {links.map((link) => {
             const href = link.href ?? "";
             const hasHref = Boolean(href) && href !== "#";

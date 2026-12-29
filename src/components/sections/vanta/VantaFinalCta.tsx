@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Check, Mail, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Globe, Mail, ShieldCheck } from "lucide-react";
 import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import { useSiteForm } from "@/components/kit/submitForm";
 
@@ -140,6 +140,15 @@ const VantaFinalCta = ({
                 >
                   <Mail aria-hidden="true" className="size-4 text-[#e8d5a8]" />
                   <span>kairossystems.inquiries@gmail.com</span>
+                </a>
+                <a
+                  href="https://vantaautomation.io"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-2 text-[length:var(--text-small)] font-medium text-primary transition-colors hover:text-[#e8d5a8]"
+                >
+                  <Globe aria-hidden="true" className="size-4 text-[#e8d5a8]" />
+                  <span>vantaautomation.io</span>
                 </a>
               </motion.div>
             </div>

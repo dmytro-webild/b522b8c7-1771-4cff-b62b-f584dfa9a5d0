@@ -53,6 +53,10 @@ export default function Layout() {
           }}
           contact={[
             {
+              label: "vantaautomation.io",
+              href: "https://vantaautomation.io"
+            },
+            {
               label: "kairossystems.inquiries@gmail.com",
               href: "mailto:kairossystems.inquiries@gmail.com"
             },
@@ -118,6 +122,11 @@ export default function Layout() {
               label: "Email",
               handle: "kairossystems.inquiries@gmail.com",
               href: "mailto:kairossystems.inquiries@gmail.com"
+            },
+            {
+              label: "Website",
+              handle: "vantaautomation.io",
+              href: "https://vantaautomation.io"
             }
           ]}
           buttonText="Book Your Free Demo"
